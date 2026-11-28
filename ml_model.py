@@ -161,15 +161,19 @@ class TargetEstimator:
                         rmse = math.sqrt(sq_err / len(lp_df))
                         cell_scores[(r, c)] += 10.0 / (1.0 + rmse)
 
-        # 2. SIGINT Pings Density
+        # 2. SIGINT Pings Density (Gaussian Kernel Density Estimation)
         if sigint_pings_path and os.path.exists(sigint_pings_path):
             pings_df = pd.read_csv(sigint_pings_path)
             if not pings_df.empty:
-                mean_col = pings_df["x"].mean()
-                mean_row = pings_df["y"].mean()
+                # x maps to column, y maps to row
+                xs = pings_df["x"].values
+                ys = pings_df["y"].values
+                bandwidth = 1.5
                 for (r, c) in cell_scores:
-                    dist_to_centroid = math.hypot(r - mean_row, c - mean_col)
-                    cell_scores[(r, c)] += 5.0 / (1.0 + dist_to_centroid)
+                    # Bivariate Gaussian kernel density across intercepted pings
+                    sq_dists = ((r - ys) ** 2) + ((c - xs) ** 2)
+                    kde_score = np.sum(np.exp(-sq_dists / (2.0 * (bandwidth ** 2))))
+                    cell_scores[(r, c)] += 6.0 * (kde_score / len(pings_df))
 
         # 3. Live Intel Reports
         if intel_live_path and os.path.exists(intel_live_path):
@@ -228,3 +232,10 @@ def get_trained_models(data_dir: str) -> tuple[IntelAccuracyClassifier, SignalCa
         json.dump({"intel": intel_clf.metrics, "signal": signal_mod.metrics}, f)
 
     return intel_clf, signal_mod
+
+if __name__ == "__main__":
+    data_dir = os.path.join(BASE_DIR, "data")
+    intel_clf, signal_mod = get_trained_models(data_dir)
+    print("Retrained models successfully!")
+    print("Intel Metrics:", json.dumps(intel_clf.metrics, indent=2))
+    print("Signal Metrics:", json.dumps(signal_mod.metrics, indent=2))

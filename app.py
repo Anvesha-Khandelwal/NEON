@@ -382,5 +382,6 @@ def get_trace_log():
 
 
 if __name__ == "__main__":
-    print("Starting Operation DEAD DROP Mission Control Dashboard on http://localhost:5000 ...")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    port = int(os.environ.get("PORT", 8080))
+    print(f"Starting Operation DEAD DROP Mission Control Dashboard on http://localhost:{port} ...")
+    app.run(host="127.0.0.1", port=port, debug=False)
