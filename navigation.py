@@ -36,6 +36,39 @@ class Navigator:
         self.kb = kb
         self.planned_path: list[tuple[int, int]] = []
 
+    def find_risk_path(
+        self,
+        start: tuple[int, int],
+        goal: tuple[int, int],
+    ) -> list[tuple[int, int]] | None:
+        """
+        BFS to find the shortest path from start to goal through any cell that
+        is NOT a proven mine.  Used when no safe path exists but we need to
+        navigate through unknown territory toward a high-confidence ML target.
+        Returns list of coordinates [start, ..., goal] or None if unreachable.
+        """
+        if start == goal:
+            return [start]
+
+        blocked = self.kb.proven_mines
+
+        queue = deque([[start]])
+        visited = {start}
+
+        while queue:
+            path = queue.popleft()
+            curr = path[-1]
+
+            for nxt in neighbours(curr):
+                if nxt in blocked or nxt in visited:
+                    continue
+                if nxt == goal:
+                    return path + [nxt]
+                visited.add(nxt)
+                queue.append(path + [nxt])
+
+        return None
+
     def find_safe_path(
         self,
         start: tuple[int, int],
@@ -131,8 +164,8 @@ class Navigator:
         # ---------------------------------------------------------------------
         unvisited_safe = self.kb.ask("UNVISITED_SAFE")
         if unvisited_safe:
-            # Pick the unvisited safe cell that is closest to target_file
-            # with tie-breaker for shortest path from current
+            # Pick the unvisited safe cell that is closest to target_file,
+            # with a strong target-attraction weight to avoid aimless wandering.
             best_cell = None
             best_cost = float("inf")
             best_path = None
@@ -140,7 +173,9 @@ class Navigator:
             for cell in unvisited_safe:
                 path = self.find_safe_path(current_pos, cell)
                 if path:
-                    cost = (len(path) - 1) + 1.5 * (manhattan(cell, target_file) if target_file else 0)
+                    # Strong target pull (weight 3.0) so the agent heads toward
+                    # the ML estimate rather than breadth-first exploring.
+                    cost = (len(path) - 1) + 3.0 * (manhattan(cell, target_file) if target_file else 0)
                     if cost < best_cost:
                         best_cost = cost
                         best_cell = cell
@@ -160,8 +195,34 @@ class Navigator:
                 if nxt not in self.kb.visited and nxt not in self.kb.proven_mines and nxt not in proven_safe:
                     frontier_cells.add(nxt)
 
+        # ---- Pre-filter: skip cells implied as MINE by unit resolution ----
+        # If a tremor-cell has exactly ONE unaccounted-for unknown neighbour (this fcell),
+        # that cell IS the mine — never step there.
+        def is_sole_unexplained_mine(cell: tuple[int, int]) -> bool:
+            """Return True if `cell` is the only unproven neighbour that explains
+            at least one tremor observation (unit-resolution deduction)."""
+            for obs_pos, obs in self.kb.observations.items():
+                if not obs["tremor"]:
+                    continue
+                if any(m in neighbours(obs_pos) for m in self.kb.proven_mines):
+                    continue  # this tremor is already explained
+                unknown_nbrs = [
+                    n for n in neighbours(obs_pos)
+                    if n not in self.kb.proven_mines
+                    and n not in self.kb.ask("PROVEN_SAFE")
+                ]
+                if unknown_nbrs == [cell]:
+                    return True  # unit resolution → cell is a mine
+            return False
+
         candidate_frontiers = []
+        candidate_frontiers_all = []  # includes high-risk, as last resort
         for fcell in frontier_cells:
+            # Hard safety: skip cells that logic proves are mines
+            if is_sole_unexplained_mine(fcell):
+                self.kb.tell("MINE", fcell)   # record deduction
+                continue
+
             status = self.kb.ask("STATUS", fcell)
             risk = 0.0
 
@@ -178,6 +239,18 @@ class Navigator:
                         unexplained_tremors += 1
             risk += unexplained_tremors * 15.0
 
+            # Reject extremely high-risk cells only when other options exist
+            # and budget is not critically tight (allow more risk when lots of
+            # actions remain, to avoid budget exhaustion from over-caution).
+            budget_ratio = actions_left / 100.0
+            risk_threshold = 30.0 if budget_ratio > 0.5 else 15.0
+
+            # If agent is currently at an unexplained tremor cell, heavily penalize
+            # stepping directly into an unknown neighbour of this current cell
+            if current_pos in self.kb.observations and self.kb.observations[current_pos]['tremor']:
+                if fcell in neighbours(current_pos) and not any(m in neighbours(current_pos) for m in self.kb.proven_mines):
+                    risk += 25.0
+
             # File cell can never be a mine
             if fcell == target_file and fcell in self.kb.file_candidates:
                 risk -= 5.0
@@ -186,14 +259,41 @@ class Navigator:
             if path and len(path) >= 2:
                 dist_curr = len(path) - 1
                 dist_t = manhattan(fcell, target_file) if target_file else 0
-                candidate_frontiers.append((risk, dist_t, dist_curr, path))
+                entry = (risk, dist_t, dist_curr, path)
+                candidate_frontiers_all.append(entry)
+                if risk < risk_threshold:
+                    candidate_frontiers.append(entry)
 
-        if candidate_frontiers:
-            candidate_frontiers.sort(key=lambda x: (x[0], x[1], x[2]))
-            best_path = candidate_frontiers[0][3]
+        # If agent is walled in at the starting base (only visited MP and its immediate
+        # guaranteed neighbours) and EVERY exit has an unexplained tremor, it is suicidal
+        # to advance. Abort to MP and stay alive.
+        is_trapped_at_base = len(self.kb.visited) <= 3 and all(
+            any(self.kb.observations[op]['tremor'] and f in neighbours(op) and not any(m in neighbours(op) for m in self.kb.proven_mines)
+                for op in self.kb.observations)
+            for f in frontier_cells
+        )
+
+        if is_trapped_at_base:
+            if current_pos == MP:
+                return ('EXTRACT',)
+            if path_home and len(path_home) >= 2:
+                return cell_to_action(current_pos, path_home[1])
+            return ('EXTRACT',)
+
+        # Normal operation: prefer low-risk frontiers, fall back to least-risk if needed
+        pool = candidate_frontiers
+        if not pool and candidate_frontiers_all:
+            candidate_frontiers_all.sort(key=lambda x: (x[0], x[1], x[2]))
+            pool = candidate_frontiers_all
+
+        if pool:
+            pool.sort(key=lambda x: (x[0], x[1], x[2]))
+            best_path = pool[0][3]
             return cell_to_action(current_pos, best_path[1])
 
-        # Fallback default: retreat towards MP
+        # No safe frontier available and no file → hold at / return to MP
+        if current_pos == MP:
+            return ("EXTRACT",)   # mission abort: stay alive at MP
         if path_home and len(path_home) >= 2:
             return cell_to_action(current_pos, path_home[1])
 

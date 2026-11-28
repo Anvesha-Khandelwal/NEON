@@ -1,13 +1,13 @@
 ======================================================================
   OPERATION DEAD DROP – AUTONOMOUS AGENT TRACE LOG
-  Started : 2026-11-28 11:44:15
+  Started : 2026-11-28 12:18:40
 ======================================================================
 
 ============================================================
 MACHINE LEARNING PRE-MISSION INTELLIGENCE
 ============================================================
-  Target File Estimate        : (6, 4)
-  Confidence Score            : 11.82
+  Target File Estimate        : (6, 5)
+  Confidence Score            : 11.57
   Intel Classifier Accuracy   : 0.764
   Signal Inverse R2           : 0.993
 
@@ -25,7 +25,7 @@ LOGICAL INFERENCES:
   • File Candidates Remaining: 58
 
 ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -37,10 +37,10 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ m ~ ~ ~ ~ ~ ~
+  3  ~ ~ m ~ ~ ~ ~ ~
   2  s ~ ~ ~ ~ ~ ~ ~
   1  @ s ~ ~ ~ ~ ~ ~
      1 2 3 4 5 6 7 8
@@ -60,7 +60,7 @@ LOGICAL INFERENCES:
   • File Candidates Remaining: 55
 
 ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -72,10 +72,10 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ m ~ ~ ~ ~ ~ ~
+  3  ~ ~ m ~ ~ ~ ~ ~
   2  s s ~ ~ ~ ~ ~ ~
   1  . @ s ~ ~ ~ ~ ~
      1 2 3 4 5 6 7 8
@@ -86,16 +86,154 @@ STEP   3 | Actions Remaining: 98
 ────────────────────────────────────────────────────────────
 POSITION  : (2, 2)
 ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 3 new state constraints.
+  • File Candidates Remaining: 52
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 3)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ s m ~ ~ ~ ~ ~
+  2  s @ s ~ ~ ~ ~ ~
+  1  . . s ~ ~ ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP   4 | Actions Remaining: 97
+────────────────────────────────────────────────────────────
+POSITION  : (2, 3)
+ALIVE     : True
 TREMOR    : True
 SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
   • Deduced 1 new state constraints.
-  • File Candidates Remaining: 52
+  • File Candidates Remaining: 49
+
+ACTION    : ('MOVE', 'W')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ s m ~ ~ ~ ~ ~
+  2  s . @ ~ ~ ~ ~ ~
+  1  . . s ~ ~ ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP   5 | Actions Remaining: 96
+────────────────────────────────────────────────────────────
+POSITION  : (2, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • File Candidates Remaining: 49
+
+ACTION    : ('MOVE', 'N')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (3, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ s m ~ ~ ~ ~ ~
+  2  s @ . ~ ~ ~ ~ ~
+  1  . . s ~ ~ ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP   6 | Actions Remaining: 95
+────────────────────────────────────────────────────────────
+POSITION  : (3, 2)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 1 new state constraints.
+  • File Candidates Remaining: 47
 
 ACTION    : ('MOVE', 'S')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ @ m ~ ~ ~ ~ ~
+  2  s . . ~ ~ ~ ~ ~
+  1  . . s ~ ~ ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP   7 | Actions Remaining: 94
+────────────────────────────────────────────────────────────
+POSITION  : (2, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • File Candidates Remaining: 47
+
+ACTION    : ('MOVE', 'S')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -107,17 +245,17 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ m ~ ~ ~ ~ ~ ~
-  2  s @ ~ ~ ~ ~ ~ ~
+  3  ~ . m ~ ~ ~ ~ ~
+  2  s @ . ~ ~ ~ ~ ~
   1  . . s ~ ~ ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   4 | Actions Remaining: 97
+STEP   8 | Actions Remaining: 93
 ────────────────────────────────────────────────────────────
 POSITION  : (1, 2)
 ALIVE     : True
@@ -126,10 +264,10 @@ SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • File Candidates Remaining: 52
+  • File Candidates Remaining: 47
 
 ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -141,17 +279,17 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ m ~ ~ ~ ~ ~ ~
-  2  s . ~ ~ ~ ~ ~ ~
+  3  ~ . m ~ ~ ~ ~ ~
+  2  s . . ~ ~ ~ ~ ~
   1  . @ s ~ ~ ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   5 | Actions Remaining: 96
+STEP   9 | Actions Remaining: 92
 ────────────────────────────────────────────────────────────
 POSITION  : (1, 3)
 ALIVE     : True
@@ -160,12 +298,11 @@ SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 4 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 51
+  • Deduced 2 new state constraints.
+  • File Candidates Remaining: 46
 
 ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -177,19 +314,55 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ X ~ ~ ~ ~ ~ ~
-  2  s . s ~ ~ ~ ~ ~
+  3  ~ . m ~ ~ ~ ~ ~
+  2  s . . ~ ~ ~ ~ ~
   1  . . @ s ~ ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   6 | Actions Remaining: 95
+STEP  10 | Actions Remaining: 91
 ────────────────────────────────────────────────────────────
 POSITION  : (1, 4)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 4 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 45
+
+ACTION    : ('MOVE', 'N')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 4)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . s ~ ~ ~ ~
+  1  . . . @ s ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  11 | Actions Remaining: 90
+────────────────────────────────────────────────────────────
+POSITION  : (2, 4)
 ALIVE     : True
 TREMOR    : True
 SIGNAL    : NONE
@@ -197,46 +370,152 @@ FILE HELD : False
 
 LOGICAL INFERENCES:
   • Deduced 1 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 48
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 42
 
-ACTION    : ('MOVE', 'W')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+ACTION    : ('MOVE', 'S')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
   agent_alive  = True
-  pos          = (1, 3)
+  pos          = (1, 4)
   has_file     = False
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ X ~ ~ ~ ~ ~ ~
-  2  s . s ~ ~ ~ ~ ~
-  1  . . . @ ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . @ ~ ~ ~ ~
+  1  . . . . s ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   7 | Actions Remaining: 94
+STEP  12 | Actions Remaining: 89
 ────────────────────────────────────────────────────────────
-POSITION  : (1, 3)
+POSITION  : (1, 4)
 ALIVE     : True
 TREMOR    : False
 SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 48
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 42
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (1, 5)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . . ~ ~ ~ ~
+  1  . . . @ s ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  13 | Actions Remaining: 88
+────────────────────────────────────────────────────────────
+POSITION  : (1, 5)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 1 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
+
+ACTION    : ('MOVE', 'W')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (1, 4)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . . ~ ~ ~ ~
+  1  . . . . @ ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  14 | Actions Remaining: 87
+────────────────────────────────────────────────────────────
+POSITION  : (1, 4)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
 
 ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 4)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  ~ ~ ~ ~ ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
+  5  ~ ~ ~ ~ ~ ~ ~ ~
+  4  ~ ~ ~ ~ ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . . ~ ~ ~ ~
+  1  . . . @ . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  15 | Actions Remaining: 86
+────────────────────────────────────────────────────────────
+POSITION  : (2, 4)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
+
+ACTION    : ('MOVE', 'W')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -248,17 +527,17 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ X ~ ~ ~ ~ ~ ~
-  2  s . s ~ ~ ~ ~ ~
-  1  . . @ . ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . . @ ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   8 | Actions Remaining: 93
+STEP  16 | Actions Remaining: 85
 ────────────────────────────────────────────────────────────
 POSITION  : (2, 3)
 ALIVE     : True
@@ -267,12 +546,11 @@ SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 1 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 47
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
 
 ACTION    : ('MOVE', 'W')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -284,30 +562,30 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ X ~ ~ ~ ~ ~ ~
-  2  s . @ ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s . @ . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP   9 | Actions Remaining: 92
+STEP  17 | Actions Remaining: 84
 ────────────────────────────────────────────────────────────
 POSITION  : (2, 2)
 ALIVE     : True
-TREMOR    : True
+TREMOR    : False
 SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 47
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
 
 ACTION    : ('MOVE', 'W')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -319,17 +597,17 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  ~ X ~ ~ ~ ~ ~ ~
-  2  s @ . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  3  ~ . X ~ ~ ~ ~ ~
+  2  s @ . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  10 | Actions Remaining: 91
+STEP  18 | Actions Remaining: 83
 ────────────────────────────────────────────────────────────
 POSITION  : (2, 1)
 ALIVE     : True
@@ -338,12 +616,12 @@ SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 2 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 46
+  • Deduced 1 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 41
 
 ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -355,31 +633,31 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
   4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  s X ~ ~ ~ ~ ~ ~
-  2  @ . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  3  s . X ~ ~ ~ ~ ~
+  2  @ . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  11 | Actions Remaining: 90
+STEP  19 | Actions Remaining: 82
 ────────────────────────────────────────────────────────────
 POSITION  : (3, 1)
 ALIVE     : True
-TREMOR    : True
+TREMOR    : False
 SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 1 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 45
+  • Deduced 2 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 40
 
 ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -391,17 +669,17 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  ~ ~ ~ ~ ~ ~ ~ ~
-  4  ~ ~ ~ ~ ~ ~ ~ ~
-  3  @ X ~ ~ ~ ~ ~ ~
-  2  . . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  4  s ~ ~ ~ ~ ~ ~ ~
+  3  @ . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  12 | Actions Remaining: 89
+STEP  20 | Actions Remaining: 81
 ────────────────────────────────────────────────────────────
 POSITION  : (4, 1)
 ALIVE     : True
@@ -411,11 +689,11 @@ FILE HELD : False
 
 LOGICAL INFERENCES:
   • Deduced 3 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 43
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 39
 
 ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
@@ -427,232 +705,447 @@ RESULT:
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
+  6  ~ ~ ~ ~ F ~ ~ ~
   5  s ~ ~ ~ ~ ~ ~ ~
   4  @ s ~ ~ ~ ~ ~ ~
-  3  . X ~ ~ ~ ~ ~ ~
-  2  . . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  13 | Actions Remaining: 88
+STEP  21 | Actions Remaining: 80
 ────────────────────────────────────────────────────────────
 POSITION  : (5, 1)
 ALIVE     : True
-TREMOR    : True
-SIGNAL    : NONE
-FILE HELD : False
-
-LOGICAL INFERENCES:
-  • Deduced 1 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 40
-
-ACTION    : ('MOVE', 'S')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (4, 1)
-  has_file     = False
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  @ ~ ~ ~ ~ ~ ~ ~
-  4  . s ~ ~ ~ ~ ~ ~
-  3  . X ~ ~ ~ ~ ~ ~
-  2  . . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  14 | Actions Remaining: 87
-────────────────────────────────────────────────────────────
-POSITION  : (4, 1)
-ALIVE     : True
 TREMOR    : False
 SIGNAL    : NONE
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 40
-
-ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (4, 2)
-  has_file     = False
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  . ~ ~ ~ ~ ~ ~ ~
-  4  @ s ~ ~ ~ ~ ~ ~
-  3  . X ~ ~ ~ ~ ~ ~
-  2  . . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  15 | Actions Remaining: 86
-────────────────────────────────────────────────────────────
-POSITION  : (4, 2)
-ALIVE     : True
-TREMOR    : True
-SIGNAL    : NONE
-FILE HELD : False
-
-LOGICAL INFERENCES:
-  • Deduced 1 new state constraints.
-  • Confirmed Mines: [(3, 2)]
-  • File Candidates Remaining: 39
-
-ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (4, 3)
-  has_file     = False
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  . ~ ~ ~ ~ ~ ~ ~
-  4  . @ ~ ~ ~ ~ ~ ~
-  3  . X ~ ~ ~ ~ ~ ~
-  2  . . . ~ ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  16 | Actions Remaining: 85
-────────────────────────────────────────────────────────────
-POSITION  : (4, 3)
-ALIVE     : True
-TREMOR    : False
-SIGNAL    : NONE
-FILE HELD : False
-
-LOGICAL INFERENCES:
-  • Deduced 5 new state constraints.
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Deduced 3 new state constraints.
+  • Confirmed Mines: [(3, 3)]
   • File Candidates Remaining: 36
 
-ACTION    : ('MOVE', 'E')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+ACTION    : ('MOVE', 'N')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
   agent_alive  = True
-  pos          = (4, 4)
+  pos          = (6, 1)
   has_file     = False
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
   8  ~ ~ ~ ~ ~ ~ ~ ~
   7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  . ~ s ~ ~ ~ ~ ~
-  4  . . @ s ~ ~ ~ ~
-  3  . X s ~ ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  6  s ~ ~ ~ F ~ ~ ~
+  5  @ s ~ ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  17 | Actions Remaining: 84
+STEP  22 | Actions Remaining: 79
 ────────────────────────────────────────────────────────────
-POSITION  : (4, 4)
+POSITION  : (6, 1)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 3 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 33
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (6, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s ~ ~ ~ ~ ~ ~ ~
+  6  @ s ~ ~ F ~ ~ ~
+  5  . s ~ ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  23 | Actions Remaining: 78
+────────────────────────────────────────────────────────────
+POSITION  : (6, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 3 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 30
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (6, 3)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s s ~ ~ ~ ~ ~ ~
+  6  . @ s ~ F ~ ~ ~
+  5  . s ~ ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  24 | Actions Remaining: 77
+────────────────────────────────────────────────────────────
+POSITION  : (6, 3)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : WEAK
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 1 new state constraints.
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 4
+
+ACTION    : ('MOVE', 'W')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (6, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s s ~ ~ ~ ~ ~ ~
+  6  . . @ ~ F ~ ~ ~
+  5  . s ~ ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  25 | Actions Remaining: 76
+────────────────────────────────────────────────────────────
+POSITION  : (6, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3)]
+  • File Candidates Remaining: 4
+
+ACTION    : ('MOVE', 'S')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (5, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s s ~ ~ ~ ~ ~ ~
+  6  . @ . ~ F ~ ~ ~
+  5  . s ~ ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  26 | Actions Remaining: 75
+────────────────────────────────────────────────────────────
+POSITION  : (5, 2)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 2 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 3
+
+ACTION    : ('MOVE', 'N')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (6, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s s ~ ~ ~ ~ ~ ~
+  6  . . . ~ F ~ ~ ~
+  5  . @ X ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  27 | Actions Remaining: 74
+────────────────────────────────────────────────────────────
+POSITION  : (6, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 3
+
+ACTION    : ('MOVE', 'N')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (7, 2)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ ~ ~ ~ ~ ~ ~ ~
+  7  s s ~ ~ ~ ~ ~ ~
+  6  . @ . ~ F ~ ~ ~
+  5  . . X ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  28 | Actions Remaining: 73
+────────────────────────────────────────────────────────────
+POSITION  : (7, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 3 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (7, 3)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s ~ ~ ~ ~ ~ ~
+  7  s @ s ~ ~ ~ ~ ~
+  6  . . . ~ F ~ ~ ~
+  5  . . X ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  29 | Actions Remaining: 72
+────────────────────────────────────────────────────────────
+POSITION  : (7, 3)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : False
+
+LOGICAL INFERENCES:
+  • Deduced 2 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (7, 4)
+  has_file     = False
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s ~ ~ ~ ~ ~
+  7  s . @ s ~ ~ ~ ~
+  6  . . . ~ F ~ ~ ~
+  5  . . X ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  30 | Actions Remaining: 71
+────────────────────────────────────────────────────────────
+POSITION  : (7, 4)
 ALIVE     : True
 TREMOR    : False
 SIGNAL    : WEAK
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 4 new state constraints.
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 4
+  • Deduced 3 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
 
-ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+ACTION    : ('MOVE', 'S')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = OK
   agent_alive  = True
-  pos          = (5, 4)
+  pos          = (6, 4)
   has_file     = False
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  . ~ s s ~ ~ ~ ~
-  4  . . . @ s ~ ~ ~
-  3  . X s s ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . @ s ~ ~ ~
+  6  . . . s F ~ ~ ~
+  5  . . X ~ ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  18 | Actions Remaining: 83
+STEP  31 | Actions Remaining: 70
 ────────────────────────────────────────────────────────────
-POSITION  : (5, 4)
+POSITION  : (6, 4)
 ALIVE     : True
 TREMOR    : False
 SIGNAL    : STRONG
 FILE HELD : False
 
 LOGICAL INFERENCES:
-  • Deduced 3 new state constraints.
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 2
+  • Deduced 2 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
 
-ACTION    : ('MOVE', 'N')
-REASON    : Navigating towards target file (6, 4) along proven safe cells.
+ACTION    : ('MOVE', 'E')
+REASON    : Navigating towards target file (6, 5) along proven safe cells.
 
 RESULT:
   last_result  = FOUND_FILE
+  agent_alive  = True
+  pos          = (6, 5)
+  has_file     = True
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . @ F ~ ~ ~
+  5  . . X s ~ ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  32 | Actions Remaining: 69
+────────────────────────────────────────────────────────────
+POSITION  : (6, 5)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : True
+
+LOGICAL INFERENCES:
+  • Deduced 2 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'W')
+REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
+
+RESULT:
+  last_result  = OK
   agent_alive  = True
   pos          = (6, 4)
   has_file     = True
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ ~ ~ ~ ~ ~
-  6  ~ ~ ~ F ~ ~ ~ ~
-  5  . ~ s @ s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X s s ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . @ s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  19 | Actions Remaining: 82
+STEP  33 | Actions Remaining: 68
 ────────────────────────────────────────────────────────────
 POSITION  : (6, 4)
 ALIVE     : True
@@ -661,113 +1154,7 @@ SIGNAL    : NONE
 FILE HELD : True
 
 LOGICAL INFERENCES:
-  • Deduced 3 new state constraints.
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 1
-
-ACTION    : ('MOVE', 'S')
-REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (5, 4)
-  has_file     = True
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s @ s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X s s ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  20 | Actions Remaining: 81
-────────────────────────────────────────────────────────────
-POSITION  : (5, 4)
-ALIVE     : True
-TREMOR    : False
-SIGNAL    : NONE
-FILE HELD : True
-
-LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 1
-
-ACTION    : ('MOVE', 'S')
-REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (4, 4)
-  has_file     = True
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s @ s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X s s ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  21 | Actions Remaining: 80
-────────────────────────────────────────────────────────────
-POSITION  : (4, 4)
-ALIVE     : True
-TREMOR    : False
-SIGNAL    : NONE
-FILE HELD : True
-
-LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 1
-
-ACTION    : ('MOVE', 'S')
-REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (3, 4)
-  has_file     = True
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . @ s ~ ~ ~
-  3  . X s s ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  22 | Actions Remaining: 79
-────────────────────────────────────────────────────────────
-POSITION  : (3, 4)
-ALIVE     : True
-TREMOR    : True
-SIGNAL    : NONE
-FILE HELD : True
-
-LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Confirmed Mines: [(3, 3), (5, 3)]
   • File Candidates Remaining: 1
 
 ACTION    : ('MOVE', 'W')
@@ -776,106 +1163,212 @@ REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
 RESULT:
   last_result  = OK
   agent_alive  = True
-  pos          = (3, 3)
+  pos          = (6, 3)
   has_file     = True
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X s @ ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . @ . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  23 | Actions Remaining: 78
+STEP  34 | Actions Remaining: 67
 ────────────────────────────────────────────────────────────
-POSITION  : (3, 3)
+POSITION  : (6, 3)
 ALIVE     : True
 TREMOR    : True
 SIGNAL    : NONE
 FILE HELD : True
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Confirmed Mines: [(3, 3), (5, 3)]
   • File Candidates Remaining: 1
 
-ACTION    : ('MOVE', 'S')
+ACTION    : ('MOVE', 'W')
 REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
 
 RESULT:
   last_result  = OK
   agent_alive  = True
-  pos          = (2, 3)
+  pos          = (6, 2)
   has_file     = True
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X @ . ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . @ . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  24 | Actions Remaining: 77
+STEP  35 | Actions Remaining: 66
 ────────────────────────────────────────────────────────────
-POSITION  : (2, 3)
-ALIVE     : True
-TREMOR    : True
-SIGNAL    : NONE
-FILE HELD : True
-
-LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
-  • File Candidates Remaining: 1
-
-ACTION    : ('MOVE', 'S')
-REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
-
-RESULT:
-  last_result  = OK
-  agent_alive  = True
-  pos          = (1, 3)
-  has_file     = True
-  mission_over = False
-
-GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X . . ~ ~ ~ ~
-  2  . . @ X ~ ~ ~ ~
-  1  . . . . ~ ~ ~ ~
-     1 2 3 4 5 6 7 8
-  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
-
-────────────────────────────────────────────────────────────
-STEP  25 | Actions Remaining: 76
-────────────────────────────────────────────────────────────
-POSITION  : (1, 3)
+POSITION  : (6, 2)
 ALIVE     : True
 TREMOR    : False
 SIGNAL    : NONE
 FILE HELD : True
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Confirmed Mines: [(3, 3), (5, 3)]
   • File Candidates Remaining: 1
 
-ACTION    : ('MOVE', 'W')
+ACTION    : ('MOVE', 'S')
+REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (5, 2)
+  has_file     = True
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . @ . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  36 | Actions Remaining: 65
+────────────────────────────────────────────────────────────
+POSITION  : (5, 2)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : True
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'S')
+REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (4, 2)
+  has_file     = True
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . @ X s s ~ ~ ~
+  4  . s ~ ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  37 | Actions Remaining: 64
+────────────────────────────────────────────────────────────
+POSITION  : (4, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : True
+
+LOGICAL INFERENCES:
+  • Deduced 1 new state constraints.
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'S')
+REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (3, 2)
+  has_file     = True
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . @ s ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  38 | Actions Remaining: 63
+────────────────────────────────────────────────────────────
+POSITION  : (3, 2)
+ALIVE     : True
+TREMOR    : True
+SIGNAL    : NONE
+FILE HELD : True
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'S')
+REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
+
+RESULT:
+  last_result  = OK
+  agent_alive  = True
+  pos          = (2, 2)
+  has_file     = True
+  mission_over = False
+
+GRID BELIEF SNAPSHOT:
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . . s ~ ~ ~ ~ ~
+  3  . @ X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
+     1 2 3 4 5 6 7 8
+  @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
+
+────────────────────────────────────────────────────────────
+STEP  39 | Actions Remaining: 62
+────────────────────────────────────────────────────────────
+POSITION  : (2, 2)
+ALIVE     : True
+TREMOR    : False
+SIGNAL    : NONE
+FILE HELD : True
+
+LOGICAL INFERENCES:
+  • Confirmed Mines: [(3, 3), (5, 3)]
+  • File Candidates Remaining: 1
+
+ACTION    : ('MOVE', 'S')
 REASON    : Returning to MP (1, 1) carrying classified file via safe BFS path.
 
 RESULT:
@@ -886,19 +1379,19 @@ RESULT:
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X . . ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . . @ . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . . s ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . @ . . ~ ~ ~ ~
+  1  . . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  26 | Actions Remaining: 75
+STEP  40 | Actions Remaining: 61
 ────────────────────────────────────────────────────────────
 POSITION  : (1, 2)
 ALIVE     : True
@@ -907,7 +1400,7 @@ SIGNAL    : NONE
 FILE HELD : True
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Confirmed Mines: [(3, 3), (5, 3)]
   • File Candidates Remaining: 1
 
 ACTION    : ('MOVE', 'W')
@@ -921,19 +1414,19 @@ RESULT:
   mission_over = False
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X . . ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  . @ . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . . s ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  . @ . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
 ────────────────────────────────────────────────────────────
-STEP  27 | Actions Remaining: 74
+STEP  41 | Actions Remaining: 60
 ────────────────────────────────────────────────────────────
 POSITION  : (1, 1)
 ALIVE     : True
@@ -942,7 +1435,7 @@ SIGNAL    : NONE
 FILE HELD : True
 
 LOGICAL INFERENCES:
-  • Confirmed Mines: [(2, 4), (3, 2)]
+  • Confirmed Mines: [(3, 3), (5, 3)]
   • File Candidates Remaining: 1
 
 ACTION    : ('EXTRACT',)
@@ -956,14 +1449,14 @@ RESULT:
   mission_over = True
 
 GRID BELIEF SNAPSHOT:
-  8  ~ ~ ~ ~ ~ ~ ~ ~
-  7  ~ ~ ~ s ~ ~ ~ ~
-  6  ~ ~ s . s ~ ~ ~
-  5  . ~ s . s ~ ~ ~
-  4  . . . . s ~ ~ ~
-  3  . X . . ~ ~ ~ ~
-  2  . . . X ~ ~ ~ ~
-  1  @ . . . ~ ~ ~ ~
+  8  ~ s s s ~ ~ ~ ~
+  7  s . . . s ~ ~ ~
+  6  . . . . . s ~ ~
+  5  . . X s s ~ ~ ~
+  4  . . s ~ ~ ~ ~ ~
+  3  . . X ~ ~ ~ ~ ~
+  2  . . . . ~ ~ ~ ~
+  1  @ . . . . ~ ~ ~
      1 2 3 4 5 6 7 8
   @:agent  .:visited  s:proven_safe  X:mine  m:suspected  F:target_file  ~:unknown
 
@@ -971,7 +1464,7 @@ GRID BELIEF SNAPSHOT:
 MISSION OUTCOME
 ============================================================
   Result       : SUCCESS
-  Actions Used : 27
+  Actions Used : 41
   Reason       : Classified file successfully collected and extracted at Mission Point (1, 1).
-  Ended        : 2026-11-28 11:44:15
+  Ended        : 2026-11-28 12:18:40
 ============================================================

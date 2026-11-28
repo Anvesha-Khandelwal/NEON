@@ -181,7 +181,7 @@ class KnowledgeBase:
                 return self.predicted_file
             if len(self.file_candidates) == 1:
                 return next(iter(self.file_candidates))
-            if self.predicted_file:
+            if self.predicted_file and self.file_candidates:
                 # Nearest candidate to prediction
                 return min(self.file_candidates, key=lambda c: manhattan(c, self.predicted_file))
             return next(iter(self.file_candidates)) if self.file_candidates else None

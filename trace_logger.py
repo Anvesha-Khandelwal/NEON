@@ -17,12 +17,15 @@ from datetime import datetime
 from typing import Any
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-LOG_PATH = os.path.join(BASE_DIR, "trace.log")
 
 
 class TraceLogger:
 
-    def __init__(self, path: str = LOG_PATH) -> None:
+    def __init__(self, path: str | None = None) -> None:
+        # Default: write to cwd so monkeypatch / tmp_path work in tests.
+        # Callers that want the project root can pass an explicit path.
+        if path is None:
+            path = os.path.join(os.getcwd(), "trace.log")
         self.path = path
         self.step = 0
         self._open_log()

@@ -50,6 +50,28 @@
       --space-4: 16px;
     }
 
+    /* ── Light Theme Overrides ─────────────────────────── */
+    body.theme-light {
+      --bg-base:       #eef1f5;
+      --bg-panel:      #f7f9fb;
+      --bg-surface:    #edf0f4;
+      --bg-elevated:   #e2e8f0;
+      --bg-terminal:   #1a211d;
+      --border-subtle: #cbd5e0;
+      --border-strong: #a0aec0;
+      --text-primary:  #1a202c;
+      --text-secondary:#4a5568;
+      --text-muted:    #718096;
+      --accent-olive:  #3d5c35;
+      --accent-olive-hover: #4a6e3f;
+      --accent-olive-dim:   rgba(61, 92, 53, 0.14);
+      --status-safe-bg:  rgba(46, 160, 67, 0.12);
+      --status-warn-bg:  rgba(210, 153, 34, 0.14);
+      --status-crit-bg:  rgba(207, 71, 71, 0.14);
+      --status-info-bg:  rgba(75, 156, 211, 0.14);
+      --status-gold-bg:  rgba(201, 162, 39, 0.14);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: var(--bg-base);
@@ -797,6 +819,9 @@
       <button class="btn" onclick="openMLReportModal()">
         <i data-lucide="bar-chart-3" style="width:12px;height:12px;"></i> ML REPORT
       </button>
+      <button class="btn btn-icon" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle Light / Dark Theme">
+        <i data-lucide="sun" style="width:12px;height:12px;"></i>
+      </button>
       <button class="btn" onclick="handleLogout()" title="Operator Logout">
         <i data-lucide="log-out" style="width:12px;height:12px;"></i> <span id="hdr-operator">OPERATOR</span>
       </button>
@@ -1105,6 +1130,12 @@
     }, 1000);
 
     window.addEventListener("DOMContentLoaded", async () => {
+      // Restore saved theme before first paint
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.add('theme-light');
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.innerHTML = '<i data-lucide="moon" style="width:12px;height:12px;"></i>';
+      }
       lucide.createIcons();
       buildEmptyGrid();
       await loadIndiaMapPaths();
@@ -1497,6 +1528,16 @@
       }
     }
 
+    function toggleTheme() {
+      const isLight = document.body.classList.toggle('theme-light');
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+      const btn = document.getElementById('theme-toggle-btn');
+      btn.innerHTML = isLight
+        ? '<i data-lucide="moon" style="width:12px;height:12px;"></i>'
+        : '<i data-lucide="sun" style="width:12px;height:12px;"></i>';
+      lucide.createIcons({ nodes: [btn] });
+    }
+
     function startPlay() {
       if (!missionResult || !missionResult.frames.length) return;
       isPlaying = true;
@@ -1504,6 +1545,9 @@
       lucide.createIcons({ nodes: [document.getElementById("ctrl-pause-btn")] });
 
       if (playTimer) clearInterval(playTimer);
+      // Render the current frame immediately so the agent appears at its
+      // starting position before the interval ticks.
+      renderGridState();
       playTimer = setInterval(() => {
         if (currentStep < missionResult.frames.length - 1) {
           currentStep++;
