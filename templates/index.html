@@ -6,35 +6,37 @@
   <title>IBSRS – Integrated Border Surveillance & Operation DEAD DROP</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f1f5f9;
-      --bg-card: #ffffff;
-      --bg-card-alt: #f8fafc;
-      --border-subtle: #e2e8f0;
-      --border-strong: #cbd5e1;
+      /* Warm Cream / Tactical Parchment Palette */
+      --bg-page: #f3ede0;
+      --bg-card: #faf6ed;
+      --bg-inset: #efe8d8;
+      --bg-hover: #e7dec8;
+      --border-subtle: #dcd2be;
+      --border-strong: #c2b59b;
       
-      --military-navy: #0f172a;
-      --military-blue: #1e3a8a;
-      --military-olive: #166534;
-      --military-accent: #0284c7;
+      --cmd-dark: #1d2620;
+      --cmd-olive: #2f4233;
+      --cmd-brass: #b08928;
+      --cmd-navy: #1e3a5f;
       
-      --status-safe: #15803d;
-      --status-safe-bg: #dcfce7;
-      --status-danger: #b91c1c;
-      --status-danger-bg: #fee2e2;
-      --status-warn: #b45309;
-      --status-warn-bg: #fef3c7;
-      --status-target: #854d0e;
-      --status-target-bg: #fef9c3;
+      --status-safe: #276749;
+      --status-safe-bg: #e2f0e6;
+      --status-danger: #9b2c2c;
+      --status-danger-bg: #fae4e4;
+      --status-warn: #975a16;
+      --status-warn-bg: #faefd4;
+      --status-target: #744210;
+      --status-target-bg: #fef0c7;
       
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
+      --text-primary: #1f2421;
+      --text-secondary: #4a504b;
+      --text-muted: #6e736e;
       
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -48,36 +50,33 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top National Command Header */
+    /* Top Command Strip */
     .gov-strip {
-      background: #0f172a;
-      color: #94a3b8;
+      background: var(--cmd-dark);
+      color: #d6d0c4;
       font-size: 0.72rem;
       font-family: var(--font-mono);
-      padding: 0.35rem 1.5rem;
+      padding: 0.38rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 2px solid var(--cmd-brass);
     }
     .gov-strip-left {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-    }
-    .ashok-emblem {
-      font-size: 0.9rem;
-      color: #e2e8f0;
+      gap: 0.65rem;
+      font-weight: 500;
     }
 
     header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 1.75rem;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-strong);
+      padding: 0.85rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 1px 4px rgba(31, 36, 33, 0.06);
       position: sticky;
       top: 0;
       z-index: 100;
@@ -86,35 +85,31 @@
     .brand-container {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.9rem;
     }
     .insignia-badge {
       width: 42px;
       height: 42px;
-      background: linear-gradient(135deg, #1e3a8a, #0f172a);
-      border-radius: 8px;
+      background: linear-gradient(135deg, var(--cmd-olive), var(--cmd-dark));
+      border-radius: 7px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
+      color: #f6eed9;
       font-weight: 800;
       font-family: var(--font-mono);
-      font-size: 0.85rem;
-      border: 1px solid #334155;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.15);
+      font-size: 0.82rem;
+      border: 1px solid var(--cmd-brass);
+      box-shadow: 0 2px 4px rgba(29, 38, 32, 0.2);
     }
     .brand-text h1 {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.01em;
-      color: var(--military-navy);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
+      color: var(--cmd-dark);
     }
     .brand-text p {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-muted);
       font-weight: 500;
     }
@@ -122,17 +117,18 @@
     .nav-controls {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
     }
 
-    /* Primary buttons */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.5rem 1rem;
+      gap: 0.4rem;
+      padding: 0.48rem 0.9rem;
       border-radius: 6px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid transparent;
@@ -140,46 +136,50 @@
       font-family: var(--font-sans);
     }
     .btn-action {
-      background: #0f172a;
-      color: #ffffff;
-      border-color: #0f172a;
-      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.12);
+      background: var(--cmd-olive);
+      color: #faf6ed;
+      border-color: var(--cmd-dark);
+      box-shadow: 0 2px 4px rgba(29, 38, 32, 0.15);
     }
     .btn-action:hover {
-      background: #1e293b;
+      background: var(--cmd-dark);
       transform: translateY(-1px);
     }
     .btn-action:disabled {
-      background: #94a3b8;
+      background: #9ca39d;
+      border-color: #848c85;
       cursor: not-allowed;
       transform: none;
     }
 
     .btn-outline {
-      background: #ffffff;
+      background: var(--bg-inset);
       color: var(--text-primary);
       border-color: var(--border-strong);
     }
     .btn-outline:hover {
-      background: var(--bg-card-alt);
-      border-color: #94a3b8;
+      background: var(--bg-hover);
     }
 
     .btn-danger {
-      background: #fee2e2;
+      background: var(--status-danger-bg);
       color: var(--status-danger);
-      border-color: #fca5a5;
+      border-color: #e2a3a3;
     }
     .btn-danger:hover {
-      background: #fecaca;
+      background: #f5d0d0;
+    }
+    .btn-sm {
+      padding: 0.35rem 0.65rem;
+      font-size: 0.76rem;
     }
 
-    /* Main Dashboard Layout */
+    /* Main Layout */
     .dashboard-grid {
-      padding: 1.25rem 1.75rem;
+      padding: 1.25rem 1.5rem;
       display: grid;
-      grid-template-columns: 360px 480px 1fr;
-      gap: 1.25rem;
+      grid-template-columns: 370px 470px 1fr;
+      gap: 1.2rem;
       flex: 1;
     }
 
@@ -187,11 +187,11 @@
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
-      padding: 1.15rem;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      padding: 1.1rem;
+      box-shadow: 0 2px 6px rgba(31, 36, 33, 0.04);
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .card-header {
@@ -199,55 +199,69 @@
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.6rem;
+      padding-bottom: 0.55rem;
     }
     .card-title {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      color: var(--military-navy);
+      color: var(--cmd-dark);
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
     .badge {
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-family: var(--font-mono);
       font-weight: 600;
-      padding: 0.2rem 0.55rem;
+      padding: 0.2rem 0.5rem;
       border-radius: 4px;
     }
-    .badge-green { background: var(--status-safe-bg); color: var(--status-safe); }
-    .badge-amber { background: var(--status-warn-bg); color: var(--status-warn); }
-    .badge-red { background: var(--status-danger-bg); color: var(--status-danger); }
+    .badge-green { background: var(--status-safe-bg); color: var(--status-safe); border: 1px solid #b8d8c0; }
+    .badge-amber { background: var(--status-warn-bg); color: var(--status-warn); border: 1px solid #e6cf9c; }
+    .badge-red { background: var(--status-danger-bg); color: var(--status-danger); border: 1px solid #e5b3b3; }
 
-    /* Map of India & Border Sectors Panel */
+    /* India Map Panel */
     .india-map-container {
       position: relative;
-      background: #f8fafc;
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
       border-radius: 8px;
-      padding: 0.75rem;
+      padding: 0.5rem;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
     .india-svg {
       width: 100%;
-      max-height: 250px;
+      height: 290px;
+    }
+    .india-state-path {
+      fill: #e3dac3;
+      stroke: #9e9278;
+      stroke-width: 0.8;
+      transition: fill 0.15s ease;
+    }
+    .india-state-path:hover {
+      fill: #d7ccb0;
     }
     .sector-pin {
       cursor: pointer;
-      transition: transform 0.2s ease;
     }
-    .sector-pin:hover {
-      transform: scale(1.25);
+    .sector-pin text {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 16px;
+      fill: #1d2620;
+      paint-order: stroke;
+      stroke: #faf6ed;
+      stroke-width: 4px;
     }
-    .sector-pin.active circle {
-      stroke: #0284c7;
+    .sector-pin.active circle.pin-core {
+      fill: #b91c1c;
+      stroke: #faf6ed;
       stroke-width: 3;
-      fill: #38bdf8;
     }
 
     .sector-list {
@@ -256,10 +270,10 @@
       gap: 0.5rem;
     }
     .sector-item {
-      background: #ffffff;
+      background: var(--bg-inset);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 0.65rem 0.85rem;
+      padding: 0.6rem 0.8rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -267,17 +281,17 @@
       transition: all 0.15s ease;
     }
     .sector-item:hover, .sector-item.active {
-      border-color: var(--military-blue);
-      background: #f0f7ff;
-      box-shadow: 0 1px 3px rgba(30, 58, 138, 0.08);
+      border-color: var(--cmd-olive);
+      background: #e6dfd0;
+      box-shadow: 0 1px 3px rgba(29, 38, 32, 0.08);
     }
     .sector-info h4 {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
-      color: var(--military-navy);
+      color: var(--cmd-dark);
     }
     .sector-info p {
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
@@ -287,22 +301,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
     .tactical-grid {
       display: grid;
       grid-template-columns: repeat(8, 48px);
       grid-template-rows: repeat(8, 48px);
       gap: 3px;
-      background: #cbd5e1;
+      background: var(--border-strong);
       padding: 6px;
       border-radius: 8px;
-      border: 1px solid #94a3b8;
-      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
+      border: 1px solid #a89b82;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
     }
     .grid-cell {
       position: relative;
-      background: #ffffff;
+      background: var(--bg-card);
       border-radius: 4px;
       display: flex;
       align-items: center;
@@ -311,52 +325,51 @@
       font-size: 0.75rem;
       cursor: pointer;
       transition: all 0.12s ease;
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-subtle);
     }
     .grid-cell:hover {
-      background: #f1f5f9;
-      border-color: #0284c7;
+      background: var(--bg-hover);
+      border-color: var(--cmd-navy);
       transform: scale(1.04);
       z-index: 10;
     }
     .grid-cell.mp {
-      background: #ecfdf5;
-      border: 1.5px solid #10b981;
+      background: var(--status-safe-bg);
+      border: 1.5px solid var(--status-safe);
     }
     .grid-cell.visited {
-      background: #f1f5f9;
-      border-color: #94a3b8;
+      background: #e7e0ce;
+      border-color: #b5aa92;
     }
     .grid-cell.safe {
-      background: #f0fdf4;
-      border-color: #86efac;
+      background: var(--status-safe-bg);
+      border-color: #9ac9a8;
     }
     .grid-cell.mine {
-      background: #fee2e2;
-      border-color: #f87171;
+      background: var(--status-danger-bg);
+      border-color: #e09898;
     }
     .grid-cell.target-file {
-      background: #fef9c3;
-      border: 2px dashed #ca8a04;
-      box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
+      background: var(--status-target-bg);
+      border: 2px dashed #b45309;
     }
     .grid-cell.agent-pos {
-      background: #e0f2fe !important;
-      border: 2px solid #0284c7 !important;
-      box-shadow: 0 0 10px rgba(2, 132, 199, 0.5);
+      background: #dbeafe !important;
+      border: 2px solid #1e40af !important;
+      box-shadow: 0 0 8px rgba(30, 64, 175, 0.35);
     }
     .cell-coord {
       position: absolute;
       bottom: 2px;
       right: 3px;
-      font-size: 0.52rem;
-      color: #94a3b8;
+      font-size: 0.5rem;
+      color: #8c8678;
       font-family: var(--font-mono);
     }
 
     /* Playback Controls */
     .controls-strip {
-      background: #f8fafc;
+      background: var(--bg-inset);
       border: 1px solid var(--border-subtle);
       border-radius: 8px;
       padding: 0.75rem;
@@ -373,54 +386,50 @@
       display: flex;
       gap: 0.35rem;
     }
-    .btn-sm {
-      padding: 0.35rem 0.65rem;
-      font-size: 0.78rem;
-    }
     .timeline-slider-row {
       display: flex;
       align-items: center;
       gap: 0.75rem;
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: var(--text-secondary);
     }
     .slider {
       flex: 1;
       height: 5px;
       border-radius: 3px;
-      background: #cbd5e1;
+      background: var(--border-strong);
       outline: none;
       cursor: pointer;
     }
 
-    /* Telemetry HUD Cards */
+    /* Telemetry HUD */
     .hud-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.75rem;
+      gap: 0.7rem;
     }
     .hud-box {
-      background: #f8fafc;
+      background: var(--bg-inset);
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
-      padding: 0.75rem;
+      padding: 0.7rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
     .hud-label {
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       text-transform: uppercase;
       color: var(--text-muted);
       font-family: var(--font-mono);
     }
     .hud-value {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       font-family: var(--font-mono);
-      color: var(--military-navy);
+      color: var(--cmd-dark);
       display: flex;
       align-items: center;
       gap: 0.4rem;
@@ -430,92 +439,93 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      padding: 0.35rem 0.65rem;
+      padding: 0.3rem 0.55rem;
       border-radius: 4px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       font-family: var(--font-mono);
     }
     .tremor-quiet {
       background: var(--status-safe-bg);
       color: var(--status-safe);
-      border: 1px solid #86efac;
+      border: 1px solid #b8d8c0;
     }
     .tremor-active {
       background: var(--status-danger-bg);
       color: var(--status-danger);
-      border: 1px solid #fca5a5;
+      border: 1px solid #e5b3b3;
     }
 
     .reason-banner {
-      background: #f0f7ff;
-      border: 1px solid #bae6fd;
-      border-left: 4px solid #0284c7;
+      background: #eee7d7;
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--cmd-olive);
       border-radius: 6px;
-      padding: 0.75rem;
-      font-size: 0.82rem;
+      padding: 0.7rem;
+      font-size: 0.8rem;
       font-family: var(--font-mono);
       line-height: 1.45;
-      color: #0369a1;
+      color: var(--cmd-dark);
     }
 
     /* Terminal stream */
     .terminal-container {
-      background: #0f172a;
-      border: 1px solid #1e293b;
+      background: #1a211d;
+      border: 1px solid #2e3832;
       border-radius: 6px;
       padding: 0.75rem;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      height: 190px;
+      font-size: 0.73rem;
+      height: 185px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      color: #e2e8f0;
+      gap: 0.32rem;
+      color: #e6dfd0;
     }
-    .term-line-time { color: #64748b; }
-    .term-line-infer { color: #38bdf8; }
-    .term-line-safe  { color: #4ade80; }
-    .term-line-mine  { color: #f87171; }
+    .term-line-time { color: #8c968e; }
+    .term-line-infer { color: #7dd3fc; }
+    .term-line-safe  { color: #86efac; }
+    .term-line-mine  { color: #fca5a5; }
 
     /* Tables */
     .table-container {
-      max-height: 160px;
+      max-height: 155px;
       overflow-y: auto;
       border: 1px solid var(--border-subtle);
       border-radius: 6px;
+      background: var(--bg-inset);
     }
     table.gov-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       text-align: left;
     }
     table.gov-table th {
-      background: #f8fafc;
-      padding: 0.45rem 0.65rem;
-      color: var(--text-muted);
-      border-bottom: 1px solid var(--border-subtle);
-      font-weight: 600;
+      background: #e5ddc9;
+      padding: 0.42rem 0.6rem;
+      color: var(--cmd-dark);
+      border-bottom: 1px solid var(--border-strong);
+      font-weight: 700;
       position: sticky;
       top: 0;
     }
     table.gov-table td {
-      padding: 0.4rem 0.65rem;
+      padding: 0.38rem 0.6rem;
       border-bottom: 1px solid var(--border-subtle);
       color: var(--text-secondary);
       font-family: var(--font-mono);
     }
     table.gov-table tr:hover td {
-      background: #f8fafc;
+      background: #e9e2d0;
     }
 
-    /* Modal */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.6);
+      background: rgba(29, 38, 32, 0.65);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -523,21 +533,21 @@
       backdrop-filter: blur(3px);
     }
     .modal-box {
-      background: #ffffff;
+      background: var(--bg-card);
       border: 1px solid var(--border-strong);
       border-radius: 10px;
       width: 90%;
-      max-width: 480px;
+      max-width: 470px;
       padding: 1.75rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.1rem;
     }
     .modal-box h3 {
       font-size: 1.15rem;
       font-weight: 800;
-      color: var(--military-navy);
+      color: var(--cmd-dark);
     }
     .input-row {
       display: flex;
@@ -545,23 +555,24 @@
       gap: 0.35rem;
     }
     .input-row label {
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
       font-family: var(--font-mono);
     }
     .input-row input {
+      background: var(--bg-inset);
       border: 1px solid var(--border-strong);
       border-radius: 6px;
       padding: 0.55rem 0.75rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-family: var(--font-mono);
+      color: var(--text-primary);
       outline: none;
     }
     .input-row input:focus {
-      border-color: var(--military-blue);
-      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+      border-color: var(--cmd-olive);
     }
 
     .hidden { display: none !important; }
@@ -569,32 +580,30 @@
 </head>
 <body>
 
-  <!-- Top Indian Armed Forces Gov Strip -->
+  <!-- Top Indian Defence Command Strip -->
   <div class="gov-strip">
     <div class="gov-strip-left">
-      <span class="ashok-emblem">🇮🇳</span>
+      <span>🇮🇳</span>
       <span>MINISTRY OF DEFENCE // DIRECTORATE GENERAL OF MILITARY OPERATIONS</span>
     </div>
     <div>
-      <span>SECURE LINK: ENCRYPTED (AES-256)</span> |
-      <span id="live-ist-time">IST 11:25:00</span>
+      <span>ENCRYPTED UPLINK: ACTIVE</span> |
+      <span id="live-ist-time">IST 11:30:00</span>
     </div>
   </div>
 
   <!-- Header -->
   <header>
     <div class="brand-container">
-      <div class="insignia-badge">
-        <span>IBSRS</span>
-      </div>
+      <div class="insignia-badge">IBSRS</div>
       <div class="brand-text">
-        <h1>Operation DEAD DROP <span>• Sector Tactical HUD</span></h1>
-        <p>Integrated Border Surveillance & Autonomous Classified Retrieval Console</p>
+        <h1>Operation DEAD DROP • Tactical Command</h1>
+        <p>Integrated Border Surveillance & Autonomous Classified Retrieval System</p>
       </div>
     </div>
 
     <div class="nav-controls">
-      <select id="map-select" class="btn btn-outline" style="font-family: var(--font-mono); font-size: 0.8rem;" onchange="loadSelectedMap()">
+      <select id="map-select" class="btn btn-outline" style="font-family: var(--font-mono); font-size: 0.78rem;" onchange="loadSelectedMap()">
         <option value="map_A">Sector Alpha (J&K LoC Frontier)</option>
         <option value="map_B">Sector Bravo (Ladakh Valley Border)</option>
       </select>
@@ -615,22 +624,20 @@
         <span>📄</span> ML REPORT
       </button>
 
-      <button class="btn btn-danger btn-sm" onclick="handleLogout()" title="Logout">
-        LOGOUT
-      </button>
+      <button class="btn btn-danger btn-sm" onclick="handleLogout()">LOGOUT</button>
     </div>
   </header>
 
-  <!-- Login Modal Overlay (Auth) -->
+  <!-- Login Modal -->
   <div id="login-modal" class="modal-backdrop">
     <div class="modal-box">
       <div>
-        <div style="font-size: 0.72rem; color: #166534; font-weight: 700; font-family: var(--font-mono); margin-bottom: 0.2rem;">
-          🇮🇳 MILITARY INTELLIGENCE COMMAND // SECURITY CHECKPOINT
+        <div style="font-size: 0.7rem; color: var(--status-safe); font-weight: 700; font-family: var(--font-mono); margin-bottom: 0.25rem;">
+          🇮🇳 MILITARY INTELLIGENCE COMMAND // AUTHENTICATION
         </div>
-        <h3>Officer Authentication</h3>
-        <p style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 0.25rem;">
-          Accessing Operation DEAD DROP Tactical Console. Please verify authorization credentials.
+        <h3>Officer Security Clearance</h3>
+        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
+          Authorized personnel only. Authenticate to deploy autonomous reconnaissance agents.
         </p>
       </div>
 
@@ -640,11 +647,11 @@
       </div>
 
       <div class="input-row">
-        <label>Operational Passcode</label>
+        <label>Access Passcode</label>
         <input type="password" id="login-passcode" value="DEADDROP2026" />
       </div>
 
-      <div style="display: flex; gap: 0.6rem; margin-top: 0.5rem;">
+      <div style="display: flex; gap: 0.6rem; margin-top: 0.4rem;">
         <button class="btn btn-action" style="flex: 1;" onclick="handleLogin()">
           AUTHENTICATE & ENTER
         </button>
@@ -655,197 +662,163 @@
     </div>
   </div>
 
-  <!-- Dashboard Main Body -->
+  <!-- Main Grid -->
   <main class="dashboard-grid">
 
-    <!-- LEFT COLUMN: India Strategic Border Map & Sector Selection -->
+    <!-- LEFT COLUMN: Accurate India Map & Border Sectors -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>🇮🇳</span> Strategic Border Sectors
+          <span>🇮🇳</span> India Strategic Border Sectors
         </div>
-        <span class="badge badge-green">LIVE RADAR</span>
+        <span class="badge badge-green">SATELLITE LOCK</span>
       </div>
 
-      <!-- Real SVG Map of India with Clickable Border Sectors -->
       <div class="india-map-container">
-        <svg class="india-svg" viewBox="0 0 350 400" xmlns="http://www.w3.org/2000/svg">
-          <!-- Stylized geographic boundary of India -->
-          <path d="M 160,25 
-                   C 145,20 130,40 120,55 
-                   C 105,70 95,95 85,115 
-                   C 70,135 60,160 55,185 
-                   C 60,205 75,225 80,245 
-                   C 95,280 115,315 140,350 
-                   C 148,365 155,375 160,370 
-                   C 170,355 185,320 200,285 
-                   C 215,250 230,230 245,210 
-                   C 255,190 270,180 290,175 
-                   C 310,170 325,160 330,150 
-                   C 325,140 300,140 285,145 
-                   C 270,150 255,155 240,150 
-                   C 230,130 230,110 220,95 
-                   C 205,80 190,60 180,45 
-                   Z" 
-                fill="#e2e8f0" stroke="#94a3b8" stroke-width="2" />
+        <svg id="india-svg-map" class="india-svg" viewBox="-5 -5 710 725" xmlns="http://www.w3.org/2000/svg">
+          <g id="india-states-group"></g>
+          
+          <!-- Border Pins Overlay -->
+          <g id="india-pins-group">
+            <!-- Sector Alpha: Jammu & Kashmir LoC -->
+            <g class="sector-pin active" id="pin-map_A" onclick="selectSector('map_A')" transform="translate(170, 52)">
+              <circle cx="0" cy="0" r="18" fill="none" stroke="#9b2c2c" stroke-width="2" opacity="0.6">
+                <animate attributeName="r" values="10;26;10" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle class="pin-core" cx="0" cy="0" r="10" fill="#9b2c2c" stroke="#faf6ed" stroke-width="2.5" />
+              <text x="-150" y="6">SECTOR ALPHA (J&K)</text>
+            </g>
 
-          <!-- Northern Mountain Ridge (Himalayas / LoC) -->
-          <path d="M 120,55 Q 160,35 200,60" fill="none" stroke="#b91c1c" stroke-width="2" stroke-dasharray="3,3" />
-          <!-- Western Border Line (Thar / Punjab) -->
-          <path d="M 120,55 Q 85,120 55,185" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="3,3" />
+            <!-- Sector Bravo: Ladakh LAC -->
+            <g class="sector-pin" id="pin-map_B" onclick="selectSector('map_B')" transform="translate(228, 42)">
+              <circle cx="0" cy="0" r="18" fill="none" stroke="#1e3a5f" stroke-width="2" opacity="0.6">
+                <animate attributeName="r" values="10;26;10" dur="2.2s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
+              </circle>
+              <circle class="pin-core" cx="0" cy="0" r="10" fill="#1e3a5f" stroke="#faf6ed" stroke-width="2.5" />
+              <text x="16" y="6">SECTOR BRAVO (LADAKH)</text>
+            </g>
 
-          <!-- Border Sector Pins -->
-          <!-- Pin 1: Sector Alpha (J&K LoC) -->
-          <g class="sector-pin active" id="pin-map_A" onclick="selectSector('map_A')" transform="translate(135, 55)">
-            <circle cx="0" cy="0" r="8" fill="#ef4444" opacity="0.85" />
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.6">
-              <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.8;0;0.8" dur="2s" repeatCount="indefinite" />
-            </circle>
-            <text x="12" y="4" font-size="10" font-family="sans-serif" font-weight="bold" fill="#0f172a">SECTOR ALPHA (J&K)</text>
+            <!-- HQ New Delhi -->
+            <g transform="translate(214, 168)">
+              <circle cx="0" cy="0" r="6" fill="#276749" stroke="#faf6ed" stroke-width="2" />
+              <text x="12" y="5" font-size="14" font-family="monospace" font-weight="700" fill="#276749" stroke="#faf6ed" stroke-width="3" paint-order="stroke">HQ NEW DELHI</text>
+            </g>
           </g>
-
-          <!-- Pin 2: Sector Bravo (Ladakh) -->
-          <g class="sector-pin" id="pin-map_B" onclick="selectSector('map_B')" transform="translate(175, 45)">
-            <circle cx="0" cy="0" r="8" fill="#3b82f6" opacity="0.85" />
-            <circle cx="0" cy="0" r="14" fill="none" stroke="#3b82f6" stroke-width="1.5" opacity="0.6">
-              <animate attributeName="r" values="8;18;8" dur="2s" repeatCount="indefinite" />
-            </circle>
-            <text x="12" y="4" font-size="10" font-family="sans-serif" font-weight="bold" fill="#0f172a">SECTOR BRAVO (LADAKH)</text>
-          </g>
-
-          <!-- Base Mission HQ Pin (New Delhi) -->
-          <circle cx="150" cy="115" r="5" fill="#15803d" />
-          <text x="160" y="118" font-size="9" font-family="sans-serif" font-weight="600" fill="#475569">HQ NEW DELHI</text>
         </svg>
       </div>
 
-      <div class="sector-list">
+      <div class="sector-list" id="sector-list-container">
         <div class="sector-item active" id="sector-item-map_A" onclick="selectSector('map_A')">
           <div class="sector-info">
             <h4>Sector Alpha – J&K LoC Frontier</h4>
-            <p>Target at (1, 8) • 4 Mined Coordinates</p>
+            <p>Target at (1, 8) • 4 Perimeter Mines</p>
           </div>
-          <span class="badge badge-green">PATROL READY</span>
+          <span class="badge badge-green">READY</span>
         </div>
 
         <div class="sector-item" id="sector-item-map_B" onclick="selectSector('map_B')">
           <div class="sector-info">
             <h4>Sector Bravo – Ladakh Valley Border</h4>
-            <p>Target at (8, 1) • 5 Heavy Mountain Mines</p>
+            <p>Target at (8, 1) • 5 Mountain Mines</p>
           </div>
-          <span class="badge badge-amber">HIGH HAZARD</span>
+          <span class="badge badge-amber">HAZARD</span>
         </div>
       </div>
     </div>
 
-    <!-- MIDDLE COLUMN: 8x8 Tactical Sector Grid & Playback Controls -->
+    <!-- MIDDLE COLUMN: 8x8 Tactical Grid & Playback -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>🎯</span> Tactical Grid Deployment (8×8)
+          <span>🎯</span> Tactical Sector Grid (8×8)
         </div>
         <span id="mission-status-pill" class="badge badge-green">MISSION READY</span>
       </div>
 
       <div class="tactical-grid-wrapper">
-        <div id="grid-board" class="tactical-grid">
-          <!-- 64 cells generated dynamically -->
-        </div>
+        <div id="grid-board" class="tactical-grid"></div>
 
-        <!-- Legend -->
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted); justify-content: center;">
-          <span><b style="color: #0284c7;">@</b> Agent</span>
-          <span><b style="color: #15803d;">S</b> Mission Point (1,1)</span>
-          <span><b style="color: #ca8a04;">📁</b> File Target</span>
-          <span><b style="color: #b91c1c;">💣</b> Mine</span>
-          <span><b style="color: #3b82f6;">📡</b> Listening Post</span>
-          <span><b style="color: #64748b;">·</b> Visited Safe</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); justify-content: center;">
+          <span><b style="color: #1e40af;">🚁</b> Agent</span>
+          <span><b style="color: #276749;">S</b> MP (1,1)</span>
+          <span><b style="color: #b45309;">📁</b> File</span>
+          <span><b style="color: #9b2c2c;">💣</b> Mine</span>
+          <span><b style="color: #1e3a5f;">📡</b> Listening Post</span>
+          <span><b style="color: #6e736e;">·</b> Safe Trail</span>
         </div>
       </div>
 
-      <!-- Playback and Scrubbing Controls -->
+      <!-- Playback Controls -->
       <div class="controls-strip">
         <div class="playback-row">
           <div class="btn-group">
-            <button class="btn btn-outline btn-sm" onclick="seekStep(0)" title="Reset to Start">⏮</button>
-            <button class="btn btn-outline btn-sm" onclick="prevStep()" title="Previous Step">◀</button>
+            <button class="btn btn-outline btn-sm" onclick="seekStep(0)" title="Reset">⏮</button>
+            <button class="btn btn-outline btn-sm" onclick="prevStep()" title="Prev">◀</button>
             <button id="play-btn" class="btn btn-action btn-sm" onclick="togglePlay()">▶ PLAY</button>
-            <button class="btn btn-outline btn-sm" onclick="nextStep()" title="Next Step">▶</button>
+            <button class="btn btn-outline btn-sm" onclick="nextStep()" title="Next">▶</button>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span style="font-size: 0.72rem; font-family: var(--font-mono); color: var(--text-muted);">SPEED:</span>
+          <div style="display: flex; align-items: center; gap: 0.45rem;">
+            <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted);">SPEED:</span>
             <select id="playback-speed" class="btn btn-outline btn-sm" onchange="changeSpeed()">
-              <option value="600">0.5x</option>
+              <option value="650">0.5x</option>
               <option value="350" selected>1x</option>
               <option value="150">2x</option>
-              <option value="50">5x</option>
+              <option value="60">5x</option>
             </select>
           </div>
         </div>
 
         <div class="timeline-slider-row">
-          <span id="step-counter" style="min-width: 85px;">Step 0 / 0</span>
+          <span id="step-counter" style="min-width: 90px; font-weight: 600;">Step 0 / 0</span>
           <input type="range" id="step-slider" class="slider" min="0" max="0" value="0" oninput="onSliderScrub(this.value)">
         </div>
       </div>
     </div>
 
-    <!-- RIGHT COLUMN: Telemetry, ML Intelligence & Inference Stream -->
+    <!-- RIGHT COLUMN: Telemetry, ML & Inference -->
     <div class="card">
       <div class="card-header">
         <div class="card-title">
-          <span>📡</span> Real-Time Sensors & ML Intelligence
+          <span>📡</span> Field Sensors & ML Intelligence
         </div>
         <div id="budget-pill" class="badge badge-green">100 ACTIONS LEFT</div>
       </div>
 
-      <!-- Real-time HUD -->
       <div class="hud-grid">
         <div class="hud-box">
-          <span class="hud-label">Current Position</span>
+          <span class="hud-label">Agent Position</span>
           <div class="hud-value" id="val-pos">(1, 1)</div>
         </div>
 
         <div class="hud-box">
-          <span class="hud-label">Classified File</span>
-          <div class="hud-value" id="val-file-status" style="font-size: 0.95rem;">
-            🔍 SEARCHING
-          </div>
+          <span class="hud-label">Classified Dossier</span>
+          <div class="hud-value" id="val-file-status" style="font-size: 0.92rem;">🔍 SEARCHING</div>
         </div>
 
         <div class="hud-box">
           <span class="hud-label">Seismic Tremor Sensor</span>
-          <div id="val-tremor" class="tremor-indicator tremor-quiet">
-            🟢 QUIET (NO ADJACENT MINES)
-          </div>
+          <div id="val-tremor" class="tremor-indicator tremor-quiet">🟢 QUIET (NO MINES)</div>
         </div>
 
         <div class="hud-box">
-          <span class="hud-label">Signal Intensity</span>
-          <div class="hud-value" id="val-signal" style="font-size: 0.95rem;">
-            ⚪ NONE (≥3 cells away)
-          </div>
+          <span class="hud-label">RF Signal Proximity</span>
+          <div class="hud-value" id="val-signal" style="font-size: 0.92rem;">⚪ NONE (≥3 cells)</div>
         </div>
       </div>
 
-      <!-- Tactical Decision Reason -->
-      <div class="card-header" style="margin-top: 0.25rem;">
-        <div class="card-title" style="font-size: 0.78rem;">
-          Tactical Reasoning & Action
-        </div>
+      <div class="card-header" style="margin-top: 0.2rem;">
+        <div class="card-title" style="font-size: 0.76rem;">Tactical Decision & Reasoning</div>
         <span id="action-badge" class="badge badge-green">STANDBY</span>
       </div>
       <div id="reason-text" class="reason-banner">
-        Agent initialized at Mission Point (1, 1). Press 'RUN AUTONOMOUS AGENT' to begin safe infiltration.
+        Agent standing by at Mission Point (1, 1). Press 'RUN AUTONOMOUS AGENT' to initiate mission.
       </div>
 
-      <!-- Machine Learning Target Localization -->
-      <div class="card-header" style="margin-top: 0.25rem;">
-        <div class="card-title" style="font-size: 0.78rem;">
-          Listening Posts & Trilateration Telemetry
-        </div>
+      <div class="card-header" style="margin-top: 0.2rem;">
+        <div class="card-title" style="font-size: 0.76rem;">Listening Posts & Trilateration</div>
         <span id="ml-target-pill" class="badge badge-green">TARGET: ?</span>
       </div>
       <div class="table-container">
@@ -853,26 +826,21 @@
           <thead>
             <tr>
               <th>Post</th>
-              <th>Pos (r, c)</th>
+              <th>Pos</th>
               <th>Foliage</th>
               <th>dBm</th>
-              <th>Est Distance</th>
+              <th>Est Dist</th>
             </tr>
           </thead>
-          <tbody id="lp-table-body">
-            <!-- populated dynamically -->
-          </tbody>
+          <tbody id="lp-table-body"></tbody>
         </table>
       </div>
 
-      <!-- Pure Python Deductions Terminal -->
-      <div class="card-header" style="margin-top: 0.25rem;">
-        <div class="card-title" style="font-size: 0.78rem;">
-          Deductive Inference Stream (Pure Python / No z3)
-        </div>
+      <div class="card-header" style="margin-top: 0.2rem;">
+        <div class="card-title" style="font-size: 0.76rem;">Deductive Inference Stream (Pure Python)</div>
       </div>
       <div id="inference-terminal" class="terminal-container">
-        <div><span class="term-line-time">[SYS 00:00]</span> Inference engine active. Forward chaining ready.</div>
+        <div><span class="term-line-time">[SYS]</span> Forward chaining engine ready.</div>
       </div>
     </div>
 
@@ -882,45 +850,37 @@
   <div id="new-sector-modal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h3>Create New Border Sector Map</h3>
-      <p style="font-size: 0.82rem; color: var(--text-secondary);">
-        Generates a realistic border sector battlefield with randomized classified file drop, 3-5 mines, physical listening posts, and SIGINT pings.
+      <p style="font-size: 0.8rem; color: var(--text-secondary);">
+        Generates a custom border sector with 3-5 mines, classified file, listening posts, and SIGINT pings.
       </p>
-
       <div class="input-row">
         <label>Sector Codename</label>
-        <input type="text" id="custom-sector-name" value="punjab_border_sector_charlie" />
+        <input type="text" id="custom-sector-name" value="border_sector_charlie" />
       </div>
-
       <div class="input-row">
-        <label>Hidden Mine Density (3 to 5)</label>
+        <label>Hidden Mine Count (3 to 5)</label>
         <input type="number" id="custom-mine-count" min="3" max="5" value="4" />
       </div>
-
-      <div style="display: flex; gap: 0.6rem; margin-top: 0.5rem;">
-        <button class="btn btn-action" style="flex: 1;" onclick="createCustomBorderSector()">
-          GENERATE & DEPLOY
-        </button>
-        <button class="btn btn-outline" onclick="closeNewSectorModal()">
-          CANCEL
-        </button>
+      <div style="display: flex; gap: 0.6rem; margin-top: 0.4rem;">
+        <button class="btn btn-action" style="flex: 1;" onclick="createCustomBorderSector()">GENERATE & DEPLOY</button>
+        <button class="btn btn-outline" onclick="closeNewSectorModal()">CANCEL</button>
       </div>
     </div>
   </div>
 
-  <!-- Trace Log Modal -->
+  <!-- Trace Modal -->
   <div id="trace-modal" class="modal-backdrop hidden">
     <div class="modal-box" style="max-width: 780px; height: 80vh;">
       <div style="display: flex; justify-content: space-between; align-items: center;">
         <h3>Tactical Trace Log</h3>
         <button class="btn btn-outline btn-sm" onclick="closeTraceModal()">CLOSE</button>
       </div>
-      <div id="trace-log-content" style="flex: 1; background: #0f172a; color: #94a3b8; font-family: var(--font-mono); font-size: 0.75rem; padding: 1rem; border-radius: 6px; overflow-y: auto; white-space: pre-wrap;">
+      <div id="trace-log-content" style="flex: 1; background: #1a211d; color: #d6d0c4; font-family: var(--font-mono); font-size: 0.74rem; padding: 1rem; border-radius: 6px; overflow-y: auto; white-space: pre-wrap;">
         Loading trace log...
       </div>
     </div>
   </div>
 
-  <!-- JAVASCRIPT LOGIC -->
   <script>
     let currentMap = "map_A";
     let mapData = null;
@@ -930,23 +890,21 @@
     let playTimer = null;
     let playSpeed = 350;
 
-    // Audio cue generator (tactical click)
-    function playBeep(freq = 600, duration = 0.05) {
+    function playBeep(freq = 500, duration = 0.04) {
       try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        gain.gain.setValueAtTime(0.03, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
         osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        gain.connect(ctx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + duration);
+        osc.stop(ctx.currentTime + duration);
       } catch (e) {}
     }
 
-    // Live IST clock
     setInterval(() => {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' });
@@ -956,9 +914,27 @@
 
     window.addEventListener("DOMContentLoaded", async () => {
       buildEmptyGrid();
+      await loadIndiaMapPaths();
       await checkAuth();
       await loadSelectedMap();
     });
+
+    async function loadIndiaMapPaths() {
+      try {
+        const res = await fetch("/static/india_states.json");
+        const paths = await res.json();
+        const g = document.getElementById("india-states-group");
+        g.innerHTML = "";
+        paths.forEach(d => {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", d);
+          path.setAttribute("class", "india-state-path");
+          g.appendChild(path);
+        });
+      } catch (e) {
+        console.error("Failed to load India SVG map:", e);
+      }
+    }
 
     async function checkAuth() {
       try {
@@ -969,9 +945,7 @@
         } else {
           document.getElementById("login-modal").classList.remove("hidden");
         }
-      } catch (e) {
-        console.error(e);
-      }
+      } catch (e) {}
     }
 
     async function handleLogin() {
@@ -983,9 +957,7 @@
         body: JSON.stringify({ callsign, passcode })
       });
       const data = await res.json();
-      if (data.success) {
-        document.getElementById("login-modal").classList.add("hidden");
-      }
+      if (data.success) document.getElementById("login-modal").classList.add("hidden");
     }
 
     async function handleGuestLogin() {
@@ -995,9 +967,7 @@
         body: JSON.stringify({ callsign: "OFFICER-GUEST" })
       });
       const data = await res.json();
-      if (data.success) {
-        document.getElementById("login-modal").classList.add("hidden");
-      }
+      if (data.success) document.getElementById("login-modal").classList.add("hidden");
     }
 
     async function handleLogout() {
@@ -1014,10 +984,7 @@
           cell.id = `cell-${r}-${c}`;
           cell.className = "grid-cell";
           if (r === 1 && c === 1) cell.classList.add("mp");
-          cell.innerHTML = `
-            <span class="cell-icon"></span>
-            <span class="cell-coord">${r},${c}</span>
-          `;
+          cell.innerHTML = `<span class="cell-icon"></span><span class="cell-coord">${r},${c}</span>`;
           cell.title = `Cell (${r}, ${c})`;
           board.appendChild(cell);
         }
@@ -1027,30 +994,24 @@
     function selectSector(mapName) {
       currentMap = mapName;
       document.getElementById("map-select").value = mapName;
-      
-      // Update pins
       document.querySelectorAll(".sector-pin").forEach(p => p.classList.remove("active"));
-      const activePin = document.getElementById(`pin-${mapName}`);
-      if (activePin) activePin.classList.add("active");
+      const pin = document.getElementById(`pin-${mapName}`);
+      if (pin) pin.classList.add("active");
 
-      // Update sector items
       document.querySelectorAll(".sector-item").forEach(s => s.classList.remove("active"));
-      const activeItem = document.getElementById(`sector-item-${mapName}`);
-      if (activeItem) activeItem.classList.add("active");
+      const item = document.getElementById(`sector-item-${mapName}`);
+      if (item) item.classList.add("active");
 
       loadSelectedMap();
     }
 
     async function loadSelectedMap() {
-      const select = document.getElementById("map-select");
-      currentMap = select.value;
-
+      currentMap = document.getElementById("map-select").value;
       const res = await fetch(`/api/map/${currentMap}`);
       mapData = await res.json();
 
       document.getElementById("ml-target-pill").textContent = `EST TARGET: (${mapData.ml_target_estimate[0]}, ${mapData.ml_target_estimate[1]})`;
 
-      // Populate listening posts table
       const lpTbody = document.getElementById("lp-table-body");
       lpTbody.innerHTML = "";
       mapData.listening_posts.forEach(lp => {
@@ -1065,7 +1026,6 @@
         lpTbody.appendChild(tr);
       });
 
-      // Reset playback state
       missionResult = null;
       currentStep = 0;
       pausePlay();
@@ -1101,24 +1061,16 @@
           const iconSpan = cell.querySelector(".cell-icon");
           iconSpan.textContent = "";
 
-          // Listening post badge
-          if (lpMap.has(key)) {
-            iconSpan.textContent = "📡";
-          }
-
-          // Show real file target
+          if (lpMap.has(key)) iconSpan.textContent = "📡";
           if (key === filePosStr) {
             cell.classList.add("target-file");
             iconSpan.textContent = "📁";
           }
-
-          // Show known mines in recon mode
           if (minesSet.has(key)) {
             cell.classList.add("mine");
             iconSpan.textContent = "💣";
           }
 
-          // If frame active: overlay agent belief and visited state
           if (currentFrame) {
             const b = currentFrame.belief_grid ? currentFrame.belief_grid[key] : null;
             if (b) {
@@ -1130,7 +1082,6 @@
               if (b.status === "SAFE") cell.classList.add("safe");
             }
 
-            // Agent position
             if (currentFrame.pos[0] === r && currentFrame.pos[1] === c) {
               cell.classList.add("agent-pos");
               iconSpan.textContent = currentFrame.has_file ? "📦" : "🚁";
@@ -1139,7 +1090,6 @@
         }
       }
 
-      // Update Telemetry Panel
       if (currentFrame) {
         document.getElementById("val-pos").textContent = `(${currentFrame.pos[0]}, ${currentFrame.pos[1]})`;
 
@@ -1149,32 +1099,31 @@
           trBadge.textContent = "🔴 SEISMIC TREMOR DETECTED!";
         } else {
           trBadge.className = "tremor-indicator tremor-quiet";
-          trBadge.textContent = "🟢 QUIET (NO ADJACENT MINES)";
+          trBadge.textContent = "🟢 QUIET (NO MINES)";
         }
 
         const sigEl = document.getElementById("val-signal");
         if (currentFrame.signal === "STRONG") {
-          sigEl.innerHTML = `<span style="color: #15803d; font-weight: bold;">🟢 STRONG (Distance: 1 cell)</span>`;
+          sigEl.innerHTML = `<span style="color: #276749; font-weight: bold;">🟢 STRONG (1 cell)</span>`;
         } else if (currentFrame.signal === "WEAK") {
-          sigEl.innerHTML = `<span style="color: #b45309; font-weight: bold;">🟡 WEAK (Distance: 2 cells)</span>`;
+          sigEl.innerHTML = `<span style="color: #975a16; font-weight: bold;">🟡 WEAK (2 cells)</span>`;
         } else {
-          sigEl.innerHTML = `<span style="color: #64748b;">⚪ NONE (≥3 cells away)</span>`;
+          sigEl.innerHTML = `<span style="color: #6e736e;">⚪ NONE (≥3 cells)</span>`;
         }
 
         const fileEl = document.getElementById("val-file-status");
         if (currentFrame.action && currentFrame.action[0] === "EXTRACT") {
-          fileEl.innerHTML = `<span style="color: #15803d; font-weight: bold;">🏆 EXTRACTED AT MP (1,1)</span>`;
+          fileEl.innerHTML = `<span style="color: #276749; font-weight: bold;">🏆 EXTRACTED</span>`;
         } else if (currentFrame.has_file) {
-          fileEl.innerHTML = `<span style="color: #854d0e; font-weight: bold;">📦 SECURED (RETURNING)</span>`;
+          fileEl.innerHTML = `<span style="color: #744210; font-weight: bold;">📦 SECURED</span>`;
         } else {
-          fileEl.innerHTML = `<span style="color: #64748b;">🔍 SEARCHING</span>`;
+          fileEl.innerHTML = `<span style="color: #6e736e;">🔍 SEARCHING</span>`;
         }
 
         document.getElementById("budget-pill").textContent = `${currentFrame.actions_left} ACTIONS LEFT`;
         document.getElementById("action-badge").textContent = `${currentFrame.action[0]} ${currentFrame.action[1] || ""}`;
-        document.getElementById("reason-text").textContent = currentFrame.reason || "Autonomous navigation.";
+        document.getElementById("reason-text").textContent = currentFrame.reason || "Navigating autonomously.";
 
-        // Deductions in terminal
         const term = document.getElementById("inference-terminal");
         term.innerHTML = "";
         if (currentFrame.deductions) {
@@ -1185,17 +1134,16 @@
           });
         }
         const actLine = document.createElement("div");
-        actLine.innerHTML = `<span class="term-line-safe">[STEP ${currentFrame.step}]</span> ${currentFrame.action} -> ${currentFrame.last_result}`;
+        actLine.innerHTML = `<span class="term-line-safe">[STEP ${currentFrame.step}]</span> ${currentFrame.action.join(" ")} -> ${currentFrame.last_result}`;
         term.appendChild(actLine);
         term.scrollTop = term.scrollHeight;
       }
     }
 
-    // Launch Autonomous Agent
     async function launchAutonomousMission() {
       const btn = document.getElementById("run-mission-btn");
       const oldHtml = btn.innerHTML;
-      btn.innerHTML = "⏳ RUNNING IN SILICON...";
+      btn.innerHTML = "⏳ EXECUTING...";
       btn.disabled = true;
 
       try {
@@ -1209,7 +1157,7 @@
 
         const pill = document.getElementById("mission-status-pill");
         if (missionResult.success) {
-          pill.textContent = `SUCCESS: EXTRACTED IN ${missionResult.actions_used} ACTIONS`;
+          pill.textContent = `EXTRACTED (${missionResult.actions_used} ACTIONS)`;
           pill.className = "badge badge-green";
         } else {
           pill.textContent = `FAILED (Alive: ${missionResult.alive})`;
@@ -1217,11 +1165,9 @@
         }
 
         const totalSteps = missionResult.frames.length;
-        document.getElementById("step-slider").max = totalSteps - 1;
-        document.getElementById("step-slider").value = 0;
+        document.getElementById("step-slider").max = Math.max(0, totalSteps - 1);
         currentStep = 0;
-
-        // Auto-play from start
+        updateStepUI();
         startPlay();
       } catch (err) {
         alert(`Failed to execute mission: ${err}`);
@@ -1231,9 +1177,8 @@
       }
     }
 
-    // Playback Engine
     function startPlay() {
-      if (!missionResult) return;
+      if (!missionResult || !missionResult.frames.length) return;
       isPlaying = true;
       document.getElementById("play-btn").textContent = "⏸ PAUSE";
       if (playTimer) clearInterval(playTimer);
@@ -1241,11 +1186,11 @@
       playTimer = setInterval(() => {
         if (currentStep < missionResult.frames.length - 1) {
           currentStep++;
-          playBeep(450, 0.04);
+          playBeep(480, 0.04);
           updateStepUI();
         } else {
           pausePlay();
-          playBeep(700, 0.15);
+          playBeep(720, 0.14);
         }
       }, playSpeed);
     }
@@ -1299,9 +1244,7 @@
 
     function changeSpeed() {
       playSpeed = parseInt(document.getElementById("playback-speed").value);
-      if (isPlaying) {
-        startPlay();
-      }
+      if (isPlaying) startPlay();
     }
 
     function updateStepUI() {
@@ -1311,7 +1254,6 @@
       renderGridState();
     }
 
-    // New Sector Modal
     function openNewSectorModal() {
       document.getElementById("new-sector-modal").classList.remove("hidden");
     }
@@ -1340,7 +1282,6 @@
       }
     }
 
-    // Trace Modal
     async function openTraceModal() {
       document.getElementById("trace-modal").classList.remove("hidden");
       const res = await fetch("/api/trace");
