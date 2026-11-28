@@ -152,35 +152,46 @@ class Navigator:
         # ---------------------------------------------------------------------
         # 5. RISK FRONTIER FALLBACK (when all proven safe cells are visited)
         # ---------------------------------------------------------------------
-        # Find adjacent unexplored cells that are NOT confirmed mines
-        candidate_steps = []
-        for nxt in neighbours(current_pos):
-            if nxt in self.kb.proven_mines:
-                continue
-            status = self.kb.ask("STATUS", nxt)
+        # Find ALL unvisited non-mine frontier cells adjacent to proven_safe
+        proven_safe = self.kb.ask("PROVEN_SAFE")
+        frontier_cells: set[tuple[int, int]] = set()
+        for sc in proven_safe:
+            for nxt in neighbours(sc):
+                if nxt not in self.kb.visited and nxt not in self.kb.proven_mines and nxt not in proven_safe:
+                    frontier_cells.add(nxt)
+
+        candidate_frontiers = []
+        for fcell in frontier_cells:
+            status = self.kb.ask("STATUS", fcell)
             risk = 0.0
 
-            # Penalize suspected mines
+            # Penalize suspected mines from ML intel
             if status == "SUSPECTED_MINE":
-                risk += self.kb.suspected_mines.get(nxt, 5.0) * 10.0
-            elif status == "UNKNOWN":
-                # Check how many neighbouring tremor observations surround nxt
-                unexplained_tremors = 0
-                for obs_pos, obs in self.kb.observations.items():
-                    if obs["tremor"] and nxt in neighbours(obs_pos):
-                        # Has this tremor been explained by a confirmed mine?
-                        if not any(m in neighbours(obs_pos) for m in self.kb.proven_mines):
-                            unexplained_tremors += 1
-                risk += unexplained_tremors * 15.0
+                risk += self.kb.suspected_mines.get(fcell, 0.7) * 20.0
 
-            dist_t = manhattan(nxt, target_file) if target_file else 0
-            candidate_steps.append((risk, dist_t, nxt))
+            # Count unexplained tremors adjacent to this frontier cell
+            # A cell adjacent to 2+ unexplained tremors is much more likely to be the mine
+            unexplained_tremors = 0
+            for obs_pos, obs in self.kb.observations.items():
+                if obs["tremor"] and fcell in neighbours(obs_pos):
+                    if not any(m in neighbours(obs_pos) for m in self.kb.proven_mines):
+                        unexplained_tremors += 1
+            risk += unexplained_tremors * 15.0
 
-        if candidate_steps:
-            # Sort by lowest risk, then distance to target
-            candidate_steps.sort(key=lambda x: (x[0], x[1]))
-            chosen_nxt = candidate_steps[0][2]
-            return cell_to_action(current_pos, chosen_nxt)
+            # File cell can never be a mine
+            if fcell == target_file and fcell in self.kb.file_candidates:
+                risk -= 5.0
+
+            path = self.find_safe_path(current_pos, fcell, extra_allowed={fcell})
+            if path and len(path) >= 2:
+                dist_curr = len(path) - 1
+                dist_t = manhattan(fcell, target_file) if target_file else 0
+                candidate_frontiers.append((risk, dist_t, dist_curr, path))
+
+        if candidate_frontiers:
+            candidate_frontiers.sort(key=lambda x: (x[0], x[1], x[2]))
+            best_path = candidate_frontiers[0][3]
+            return cell_to_action(current_pos, best_path[1])
 
         # Fallback default: retreat towards MP
         if path_home and len(path_home) >= 2:

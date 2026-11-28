@@ -3,576 +3,746 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IBSRS – Integrated Border Surveillance & Operation DEAD DROP</title>
+  <title>OPERATION DEAD DROP — Tactical Command & Intelligence</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
-      /* Warm Cream / Tactical Parchment Palette */
-      --bg-page: #f3ede0;
-      --bg-card: #faf6ed;
-      --bg-inset: #efe8d8;
-      --bg-hover: #e7dec8;
-      --border-subtle: #dcd2be;
-      --border-strong: #c2b59b;
-      
-      --cmd-dark: #1d2620;
-      --cmd-olive: #2f4233;
-      --cmd-brass: #b08928;
-      --cmd-navy: #1e3a5f;
-      
-      --status-safe: #276749;
-      --status-safe-bg: #e2f0e6;
-      --status-danger: #9b2c2c;
-      --status-danger-bg: #fae4e4;
-      --status-warn: #975a16;
-      --status-warn-bg: #faefd4;
-      --status-target: #744210;
-      --status-target-bg: #fef0c7;
-      
-      --text-primary: #1f2421;
-      --text-secondary: #4a504b;
-      --text-muted: #6e736e;
-      
-      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      /* Design System: Restrained Military Command & Control */
+      --bg-base: #0c1015;
+      --bg-panel: #121820;
+      --bg-surface: #18202b;
+      --bg-elevated: #1f2937;
+      --bg-terminal: #090c10;
+
+      --border-subtle: #232d3b;
+      --border-strong: #324054;
+
+      --accent-olive: #4d6b45;
+      --accent-olive-hover: #5c7f53;
+      --accent-olive-dim: rgba(77, 107, 70, 0.18);
+
+      --status-safe: #2ea043;
+      --status-safe-bg: rgba(46, 160, 67, 0.14);
+      --status-warn: #d29922;
+      --status-warn-bg: rgba(210, 153, 34, 0.14);
+      --status-crit: #cf4747;
+      --status-crit-bg: rgba(207, 71, 71, 0.16);
+      --status-info: #4b9cd3;
+      --status-info-bg: rgba(75, 156, 211, 0.14);
+      --status-gold: #c9a227;
+      --status-gold-bg: rgba(201, 162, 39, 0.16);
+
+      --text-primary: #e6edf3;
+      --text-secondary: #8b949e;
+      --text-muted: #656d76;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --radius-sm: 3px;
+      --radius-md: 5px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-page);
+      background-color: var(--bg-base);
       color: var(--text-primary);
       font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.4;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Top Command Strip */
-    .gov-strip {
-      background: var(--cmd-dark);
-      color: #d6d0c4;
-      font-size: 0.72rem;
-      font-family: var(--font-mono);
-      padding: 0.38rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--cmd-brass);
-    }
-    .gov-strip-left {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      font-weight: 500;
-    }
+    /* Compact Scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 3px; }
 
-    header {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border-strong);
-      padding: 0.85rem 1.5rem;
+    /* -----------------------------------------------------------------------
+       TOP COMMAND NAVIGATION BAR
+    ----------------------------------------------------------------------- */
+    .cmd-header {
+      height: 50px;
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 var(--space-4);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 1px 4px rgba(31, 36, 33, 0.06);
+      gap: var(--space-4);
       position: sticky;
       top: 0;
       z-index: 100;
     }
 
-    .brand-container {
+    .cmd-brand {
       display: flex;
       align-items: center;
-      gap: 0.9rem;
+      gap: var(--space-3);
+      min-width: 0;
     }
-    .insignia-badge {
-      width: 42px;
-      height: 42px;
-      background: linear-gradient(135deg, var(--cmd-olive), var(--cmd-dark));
-      border-radius: 7px;
+    .cmd-insignia {
+      width: 30px;
+      height: 30px;
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-olive);
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #f6eed9;
-      font-weight: 800;
+      color: #9dc193;
+      flex-shrink: 0;
+    }
+    .cmd-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+    .cmd-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+    .cmd-subtitle {
+      font-size: 10px;
       font-family: var(--font-mono);
-      font-size: 0.82rem;
-      border: 1px solid var(--cmd-brass);
-      box-shadow: 0 2px 4px rgba(29, 38, 32, 0.2);
-    }
-    .brand-text h1 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: var(--cmd-dark);
-    }
-    .brand-text p {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
     }
 
-    .nav-controls {
+    .cmd-telemetry-strip {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
+      gap: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      padding: 0 var(--space-4);
+      height: 30px;
+    }
+    .cmd-stat {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .conn-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--status-safe);
+    }
+
+    .cmd-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
     }
 
     /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.48rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.8rem;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
       font-weight: 600;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-      font-family: var(--font-sans);
-    }
-    .btn-action {
-      background: var(--cmd-olive);
-      color: #faf6ed;
-      border-color: var(--cmd-dark);
-      box-shadow: 0 2px 4px rgba(29, 38, 32, 0.15);
-    }
-    .btn-action:hover {
-      background: var(--cmd-dark);
-      transform: translateY(-1px);
-    }
-    .btn-action:disabled {
-      background: #9ca39d;
-      border-color: #848c85;
-      cursor: not-allowed;
-      transform: none;
-    }
-
-    .btn-outline {
-      background: var(--bg-inset);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
       color: var(--text-primary);
-      border-color: var(--border-strong);
+      transition: background 0.12s ease, border-color 0.12s ease;
+      white-space: nowrap;
     }
-    .btn-outline:hover {
-      background: var(--bg-hover);
+    .btn:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      border-color: #4b5d75;
     }
-
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--accent-olive);
+      border-color: #658a5b;
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-olive-hover);
+    }
     .btn-danger {
-      background: var(--status-danger-bg);
-      color: var(--status-danger);
-      border-color: #e2a3a3;
+      background: var(--status-crit-bg);
+      border-color: rgba(207, 71, 71, 0.4);
+      color: #f08888;
     }
-    .btn-danger:hover {
-      background: #f5d0d0;
+    .btn-danger:hover:not(:disabled) {
+      background: rgba(207, 71, 71, 0.28);
     }
-    .btn-sm {
-      padding: 0.35rem 0.65rem;
-      font-size: 0.76rem;
+    .btn-icon {
+      padding: 5px 7px;
     }
 
-    /* Main Layout */
-    .dashboard-grid {
-      padding: 1.25rem 1.5rem;
-      display: grid;
-      grid-template-columns: 370px 470px 1fr;
-      gap: 1.2rem;
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+    .badge-neutral { background: var(--bg-surface); color: var(--text-secondary); border-color: var(--border-subtle); }
+    .badge-safe { background: var(--status-safe-bg); color: #56d364; border-color: rgba(46, 160, 67, 0.35); }
+    .badge-warn { background: var(--status-warn-bg); color: #e3b341; border-color: rgba(210, 153, 34, 0.35); }
+    .badge-crit { background: var(--status-crit-bg); color: #f08888; border-color: rgba(207, 71, 71, 0.4); }
+    .badge-info { background: var(--status-info-bg); color: #79c0ff; border-color: rgba(75, 156, 211, 0.35); }
+    .badge-gold { background: var(--status-gold-bg); color: #e3c159; border-color: rgba(201, 162, 39, 0.4); }
+
+    /* -----------------------------------------------------------------------
+       THREE-COLUMN WORKSPACE LAYOUT
+    ----------------------------------------------------------------------- */
+    .workspace {
       flex: 1;
+      display: grid;
+      grid-template-columns: 310px minmax(440px, 520px) 1fr;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      max-width: 1720px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    .card {
-      background: var(--bg-card);
+    @media (max-width: 1280px) {
+      .workspace {
+        grid-template-columns: 280px 1fr;
+      }
+      .right-col {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .cmd-telemetry-strip { display: none; }
+    }
+
+    .panel {
+      background: var(--bg-panel);
       border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      padding: 1.1rem;
-      box-shadow: 0 2px 6px rgba(31, 36, 33, 0.04);
+      border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      overflow: hidden;
     }
 
-    .card-header {
+    .panel-header {
+      padding: 9px var(--space-3);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 0.55rem;
+      gap: var(--space-2);
     }
-    .card-title {
-      font-size: 0.84rem;
+    .panel-title {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--cmd-dark);
+      font-family: var(--font-mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-primary);
       display: flex;
       align-items: center;
-      gap: 0.45rem;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
+      gap: 6px;
     }
-    .badge {
-      font-size: 0.68rem;
-      font-family: var(--font-mono);
-      font-weight: 600;
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-    }
-    .badge-green { background: var(--status-safe-bg); color: var(--status-safe); border: 1px solid #b8d8c0; }
-    .badge-amber { background: var(--status-warn-bg); color: var(--status-warn); border: 1px solid #e6cf9c; }
-    .badge-red { background: var(--status-danger-bg); color: var(--status-danger); border: 1px solid #e5b3b3; }
-
-    /* India Map Panel */
-    .india-map-container {
-      position: relative;
-      background: var(--bg-inset);
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      padding: 0.5rem;
+    .panel-body {
+      padding: var(--space-3);
       display: flex;
       flex-direction: column;
-      align-items: center;
+      gap: var(--space-3);
+      flex: 1;
+    }
+
+    /* -----------------------------------------------------------------------
+       LEFT PANEL: STRATEGIC OPERATIONS
+    ----------------------------------------------------------------------- */
+    .region-map-box {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--space-2);
+      position: relative;
+    }
+    .region-map-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
     }
     .india-svg {
       width: 100%;
-      height: 290px;
+      height: 220px;
+      display: block;
     }
     .india-state-path {
-      fill: #e3dac3;
-      stroke: #9e9278;
+      fill: #1a232e;
+      stroke: #2e3b4c;
       stroke-width: 0.8;
       transition: fill 0.15s ease;
     }
     .india-state-path:hover {
-      fill: #d7ccb0;
+      fill: #222e3d;
     }
     .sector-pin {
       cursor: pointer;
     }
     .sector-pin text {
       font-family: var(--font-mono);
-      font-weight: 700;
-      font-size: 16px;
-      fill: #1d2620;
+      font-size: 15px;
+      font-weight: 600;
+      fill: var(--text-primary);
       paint-order: stroke;
-      stroke: #faf6ed;
+      stroke: var(--bg-terminal);
       stroke-width: 4px;
-    }
-    .sector-pin.active circle.pin-core {
-      fill: #b91c1c;
-      stroke: #faf6ed;
-      stroke-width: 3;
     }
 
     .sector-list {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
+      gap: var(--space-2);
     }
-    .sector-item {
-      background: var(--bg-inset);
+    .sector-card {
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 0.6rem 0.8rem;
+      border-left: 3px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 9px 10px;
       cursor: pointer;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .sector-card:hover {
+      background: var(--bg-elevated);
+    }
+    .sector-card.active {
+      border-left-color: var(--accent-olive);
+      border-color: var(--border-strong);
+      border-left-width: 3px;
+      background: #1b2420;
+    }
+    .sector-card-top {
+      display: flex;
       justify-content: space-between;
-      transition: all 0.15s ease;
+      align-items: center;
+      gap: 6px;
     }
-    .sector-item:hover, .sector-item.active {
-      border-color: var(--cmd-olive);
-      background: #e6dfd0;
-      box-shadow: 0 1px 3px rgba(29, 38, 32, 0.08);
+    .sector-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
     }
-    .sector-info h4 {
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--cmd-dark);
-    }
-    .sector-info p {
-      font-size: 0.69rem;
-      color: var(--text-muted);
+    .sector-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
       font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
     }
 
-    /* 8x8 Tactical Grid */
-    .tactical-grid-wrapper {
+    /* -----------------------------------------------------------------------
+       CENTRE PANEL: 8x8 TACTICAL GRID & CONTROLS
+    ----------------------------------------------------------------------- */
+    .grid-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.7rem;
+      gap: var(--space-2);
     }
+    .grid-with-axes {
+      display: grid;
+      grid-template-columns: 22px auto;
+      grid-template-rows: auto 22px;
+      gap: 4px;
+      align-items: center;
+    }
+    .y-axis {
+      display: grid;
+      grid-template-rows: repeat(8, 52px);
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: right;
+      padding-right: 4px;
+    }
+    .y-axis span {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .x-axis {
+      grid-column: 2;
+      display: grid;
+      grid-template-columns: repeat(8, 52px);
+      gap: 3px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 4px;
+    }
+
     .tactical-grid {
       display: grid;
-      grid-template-columns: repeat(8, 48px);
-      grid-template-rows: repeat(8, 48px);
+      grid-template-columns: repeat(8, 52px);
+      grid-template-rows: repeat(8, 52px);
       gap: 3px;
-      background: var(--border-strong);
-      padding: 6px;
-      border-radius: 8px;
-      border: 1px solid #a89b82;
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+      background: var(--bg-terminal);
+      padding: 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
     }
+
+    @media (max-width: 540px) {
+      .tactical-grid { grid-template-columns: repeat(8, 38px); grid-template-rows: repeat(8, 38px); }
+      .y-axis { grid-template-rows: repeat(8, 38px); }
+      .x-axis { grid-template-columns: repeat(8, 38px); }
+    }
+
     .grid-cell {
       position: relative;
-      background: var(--bg-card);
-      border-radius: 4px;
+      background: #131922;
+      border: 1px solid #202936;
+      border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      cursor: pointer;
-      transition: all 0.12s ease;
-      border: 1px solid var(--border-subtle);
+      cursor: crosshair;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
     }
     .grid-cell:hover {
-      background: var(--bg-hover);
-      border-color: var(--cmd-navy);
-      transform: scale(1.04);
-      z-index: 10;
+      border-color: var(--status-info);
+      z-index: 5;
     }
-    .grid-cell.mp {
-      background: var(--status-safe-bg);
-      border: 1.5px solid var(--status-safe);
-    }
-    .grid-cell.visited {
-      background: #e7e0ce;
-      border-color: #b5aa92;
-    }
-    .grid-cell.safe {
-      background: var(--status-safe-bg);
-      border-color: #9ac9a8;
-    }
-    .grid-cell.mine {
-      background: var(--status-danger-bg);
-      border-color: #e09898;
-    }
-    .grid-cell.target-file {
-      background: var(--status-target-bg);
-      border: 2px dashed #b45309;
-    }
-    .grid-cell.agent-pos {
-      background: #dbeafe !important;
-      border: 2px solid #1e40af !important;
-      box-shadow: 0 0 8px rgba(30, 64, 175, 0.35);
-    }
-    .cell-coord {
+    .grid-cell .cell-coord {
       position: absolute;
       bottom: 2px;
       right: 3px;
-      font-size: 0.5rem;
-      color: #8c8678;
       font-family: var(--font-mono);
+      font-size: 8px;
+      color: #465364;
+      pointer-events: none;
+    }
+    .grid-cell.mp {
+      border-color: rgba(46, 160, 67, 0.55);
+    }
+    .grid-cell.safe {
+      background: rgba(46, 160, 67, 0.13);
+      border-color: rgba(46, 160, 67, 0.35);
+    }
+    .grid-cell.visited {
+      background: #1a2634;
+      border-color: #2f435c;
+    }
+    .grid-cell.mine-confirmed {
+      background: var(--status-crit-bg);
+      border-color: rgba(207, 71, 71, 0.65);
+    }
+    .grid-cell.mine-suspected {
+      border-style: dashed;
+      border-color: rgba(210, 153, 34, 0.65);
+    }
+    .grid-cell.planned-route::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--status-info);
+      opacity: 0.75;
+    }
+    .grid-cell.file-discovered {
+      background: var(--status-gold-bg);
+      border-color: var(--status-gold);
+    }
+    .grid-cell.agent-pos {
+      background: rgba(75, 156, 211, 0.25) !important;
+      border: 1.5px solid var(--status-info) !important;
+      transform: scale(1.03);
+      z-index: 6;
     }
 
-    /* Playback Controls */
-    .controls-strip {
-      background: var(--bg-inset);
+    .grid-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 6px 8px;
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 8px;
-      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-secondary);
+      width: 100%;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      border: 1px solid var(--border-strong);
+      display: inline-block;
+    }
+
+    /* Mission Execution Controls */
+    .exec-controls {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: var(--space-3);
       display: flex;
       flex-direction: column;
-      gap: 0.6rem;
+      gap: var(--space-2);
     }
-    .playback-row {
+    .exec-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: var(--space-2);
+      flex-wrap: wrap;
     }
-    .btn-group {
-      display: flex;
-      gap: 0.35rem;
+    .progress-bar-track {
+      height: 5px;
+      background: var(--bg-terminal);
+      border-radius: 2px;
+      overflow: hidden;
+      flex: 1;
     }
-    .timeline-slider-row {
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-olive);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* -----------------------------------------------------------------------
+       RIGHT PANEL: INTELLIGENCE, SENSORS & REASONING
+    ----------------------------------------------------------------------- */
+    .status-tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-2);
+    }
+    @media (max-width: 600px) {
+      .status-tiles { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-tile {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 7px 9px;
       display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-label {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 9px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sensor-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+    }
+    .sensor-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .reasoning-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--status-info);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reasoning-sentence {
+      font-size: 12px;
+      color: var(--text-primary);
+      line-height: 1.45;
+    }
+    .reasoning-sub {
+      font-family: var(--font-mono);
+      font-size: 10px;
       color: var(--text-secondary);
     }
-    .slider {
-      flex: 1;
-      height: 5px;
-      border-radius: 3px;
-      background: var(--border-strong);
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* Telemetry HUD */
-    .hud-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.7rem;
-    }
-    .hud-box {
-      background: var(--bg-inset);
-      border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      padding: 0.7rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.2rem;
-    }
-    .hud-label {
-      font-size: 0.67rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-    .hud-value {
-      font-size: 1.1rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      color: var(--cmd-dark);
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-    }
-
-    .tremor-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.3rem 0.55rem;
-      border-radius: 4px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-    }
-    .tremor-quiet {
-      background: var(--status-safe-bg);
-      color: var(--status-safe);
-      border: 1px solid #b8d8c0;
-    }
-    .tremor-active {
-      background: var(--status-danger-bg);
-      color: var(--status-danger);
-      border: 1px solid #e5b3b3;
-    }
-
-    .reason-banner {
-      background: #eee7d7;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--cmd-olive);
-      border-radius: 6px;
-      padding: 0.7rem;
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      line-height: 1.45;
-      color: var(--cmd-dark);
-    }
-
-    /* Terminal stream */
-    .terminal-container {
-      background: #1a211d;
-      border: 1px solid #2e3832;
-      border-radius: 6px;
-      padding: 0.75rem;
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      height: 185px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 0.32rem;
-      color: #e6dfd0;
-    }
-    .term-line-time { color: #8c968e; }
-    .term-line-infer { color: #7dd3fc; }
-    .term-line-safe  { color: #86efac; }
-    .term-line-mine  { color: #fca5a5; }
 
     /* Tables */
-    .table-container {
-      max-height: 155px;
-      overflow-y: auto;
+    .table-wrap {
+      max-height: 145px;
+      overflow: auto;
       border: 1px solid var(--border-subtle);
-      border-radius: 6px;
-      background: var(--bg-inset);
+      border-radius: var(--radius-sm);
+      background: var(--bg-terminal);
     }
-    table.gov-table {
+    table.ops-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.73rem;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
       text-align: left;
     }
-    table.gov-table th {
-      background: #e5ddc9;
-      padding: 0.42rem 0.6rem;
-      color: var(--cmd-dark);
-      border-bottom: 1px solid var(--border-strong);
-      font-weight: 700;
+    table.ops-table th {
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-weight: 600;
+      padding: 5px 8px;
+      border-bottom: 1px solid var(--border-subtle);
       position: sticky;
       top: 0;
+      white-space: nowrap;
     }
-    table.gov-table td {
-      padding: 0.38rem 0.6rem;
-      border-bottom: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
+    table.ops-table td {
+      padding: 4px 8px;
+      border-bottom: 1px solid #18202a;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+    table.ops-table tr:hover td {
+      background: var(--bg-surface);
+    }
+
+    /* Deductive Inference Stream Terminal */
+    .event-terminal {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
       font-family: var(--font-mono);
+      font-size: 11px;
+      height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    table.gov-table tr:hover td {
-      background: #e9e2d0;
-    }
+    .evt-line { line-height: 1.38; color: var(--text-secondary); }
+    .evt-ts { color: var(--text-muted); }
+    .evt-cat-OBSERVATION { color: #79c0ff; font-weight: 600; }
+    .evt-cat-INFERENCE { color: #56d364; font-weight: 600; }
+    .evt-cat-LOGIC { color: #d2a8ff; font-weight: 600; }
+    .evt-cat-INTELLIGENCE { color: #e3b341; font-weight: 600; }
+    .evt-cat-NAVIGATION { color: #39c5cf; font-weight: 600; }
+    .evt-cat-ACTION { color: var(--text-primary); font-weight: 600; }
+    .evt-cat-MISSION, .evt-cat-EXTRACTION { color: #e3c159; font-weight: 700; }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(29, 38, 32, 0.65);
+      inset: 0;
+      background: rgba(8, 11, 15, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 1000;
-      backdrop-filter: blur(3px);
     }
-    .modal-box {
-      background: var(--bg-card);
+    .modal-dialog {
+      background: var(--bg-panel);
       border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      width: 90%;
-      max-width: 470px;
-      padding: 1.75rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      border-radius: var(--radius-md);
+      width: 92%;
+      max-width: 440px;
+      padding: var(--space-4);
       display: flex;
       flex-direction: column;
-      gap: 1.1rem;
+      gap: var(--space-3);
     }
-    .modal-box h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--cmd-dark);
+    .modal-dialog.wide {
+      max-width: 880px;
+      max-height: 86vh;
     }
-    .input-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .input-row label {
-      font-size: 0.73rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      font-family: var(--font-mono);
-    }
-    .input-row input {
-      background: var(--bg-inset);
+    .input-field {
+      width: 100%;
+      background: var(--bg-terminal);
       border: 1px solid var(--border-strong);
-      border-radius: 6px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.86rem;
-      font-family: var(--font-mono);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
       color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12px;
       outline: none;
     }
-    .input-row input:focus {
-      border-color: var(--cmd-olive);
+    .input-field:focus {
+      border-color: var(--accent-olive);
+    }
+
+    .ml-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-3);
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    @media (max-width: 720px) {
+      .ml-grid { grid-template-columns: 1fr; }
+    }
+    .chart-img {
+      width: 100%;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
     }
 
     .hidden { display: none !important; }
@@ -580,343 +750,367 @@
 </head>
 <body>
 
-  <!-- Top Indian Defence Command Strip -->
-  <div class="gov-strip">
-    <div class="gov-strip-left">
-      <span>🇮🇳</span>
-      <span>MINISTRY OF DEFENCE // DIRECTORATE GENERAL OF MILITARY OPERATIONS</span>
-    </div>
-    <div>
-      <span>ENCRYPTED UPLINK: ACTIVE</span> |
-      <span id="live-ist-time">IST 11:30:00</span>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header>
-    <div class="brand-container">
-      <div class="insignia-badge">IBSRS</div>
-      <div class="brand-text">
-        <h1>Operation DEAD DROP • Tactical Command</h1>
-        <p>Integrated Border Surveillance & Autonomous Classified Retrieval System</p>
+  <!-- TOP COMMAND NAVIGATION -->
+  <header class="cmd-header">
+    <div class="cmd-brand">
+      <div class="cmd-insignia">
+        <i data-lucide="shield" style="width:16px;height:16px;"></i>
+      </div>
+      <div class="cmd-title-group">
+        <span class="cmd-title">OPERATION DEAD DROP</span>
+        <span class="cmd-subtitle">AUTONOMOUS RECONNAISSANCE &amp; CLASSIFIED RETRIEVAL</span>
       </div>
     </div>
 
-    <div class="nav-controls">
-      <select id="map-select" class="btn btn-outline" style="font-family: var(--font-mono); font-size: 0.78rem;" onchange="loadSelectedMap()">
-        <option value="map_A">Sector Alpha (J&K LoC Frontier)</option>
-        <option value="map_B">Sector Bravo (Ladakh Valley Border)</option>
-      </select>
+    <div class="cmd-telemetry-strip">
+      <div class="cmd-stat">
+        <span class="conn-dot"></span>
+        <span>SIM LINK: ONLINE</span>
+      </div>
+      <div class="cmd-stat">
+        <i data-lucide="map-pin" style="width:12px;height:12px;"></i>
+        <span id="hdr-sector">SECTOR: map_A</span>
+      </div>
+      <div class="cmd-stat">
+        <i data-lucide="clock" style="width:12px;height:12px;"></i>
+        <span id="hdr-clock">IST --:--:--</span>
+      </div>
+      <div class="cmd-stat">
+        <span>EXEC STATE:</span>
+        <span id="hdr-exec-badge" class="badge badge-neutral">IDLE</span>
+      </div>
+    </div>
 
-      <button id="run-mission-btn" class="btn btn-action" onclick="launchAutonomousMission()">
-        <span>⚡</span> RUN AUTONOMOUS AGENT
+    <div class="cmd-actions">
+      <button id="hdr-run-btn" class="btn btn-primary" onclick="launchAutonomousMission()">
+        <i data-lucide="play" style="width:12px;height:12px;"></i> RUN
       </button>
-
-      <button class="btn btn-outline" onclick="openNewSectorModal()">
-        <span>+</span> NEW BORDER SECTOR
+      <button id="hdr-pause-btn" class="btn btn-icon" onclick="togglePlay()" title="Pause / Resume" disabled>
+        <i data-lucide="pause" style="width:12px;height:12px;"></i>
       </button>
-
-      <button class="btn btn-outline" onclick="openTraceModal()">
-        <span>📋</span> TRACE LOG
+      <button id="hdr-stop-btn" class="btn btn-icon" onclick="confirmResetMission()" title="Reset Mission" disabled>
+        <i data-lucide="square" style="width:12px;height:12px;"></i>
       </button>
-
-      <button class="btn btn-outline" onclick="downloadMLReport()">
-        <span>📄</span> ML REPORT
+      <button class="btn" onclick="openTraceModal()">
+        <i data-lucide="terminal" style="width:12px;height:12px;"></i> TRACE LOG
       </button>
-
-      <button class="btn btn-danger btn-sm" onclick="handleLogout()">LOGOUT</button>
+      <button class="btn" onclick="openMLReportModal()">
+        <i data-lucide="bar-chart-3" style="width:12px;height:12px;"></i> ML REPORT
+      </button>
+      <button class="btn" onclick="handleLogout()" title="Operator Logout">
+        <i data-lucide="log-out" style="width:12px;height:12px;"></i> <span id="hdr-operator">OPERATOR</span>
+      </button>
     </div>
   </header>
 
-  <!-- Login Modal -->
-  <div id="login-modal" class="modal-backdrop">
-    <div class="modal-box">
-      <div>
-        <div style="font-size: 0.7rem; color: var(--status-safe); font-weight: 700; font-family: var(--font-mono); margin-bottom: 0.25rem;">
-          🇮🇳 MILITARY INTELLIGENCE COMMAND // AUTHENTICATION
-        </div>
-        <h3>Officer Security Clearance</h3>
-        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">
-          Authorized personnel only. Authenticate to deploy autonomous reconnaissance agents.
-        </p>
+  <!-- THREE-COLUMN WORKSPACE -->
+  <main class="workspace">
+
+    <!-- LEFT PANEL: STRATEGIC OPERATIONS -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">
+          <i data-lucide="compass" style="width:14px;height:14px;"></i> STRATEGIC OPERATIONS
+        </span>
+        <button class="btn btn-sm" style="padding:2px 7px;font-size:10px;" onclick="openNewSectorModal()">+ SECTOR</button>
       </div>
-
-      <div class="input-row">
-        <label>Officer Call-Sign</label>
-        <input type="text" id="login-callsign" value="COMMANDER-SENTINEL" />
-      </div>
-
-      <div class="input-row">
-        <label>Access Passcode</label>
-        <input type="password" id="login-passcode" value="DEADDROP2026" />
-      </div>
-
-      <div style="display: flex; gap: 0.6rem; margin-top: 0.4rem;">
-        <button class="btn btn-action" style="flex: 1;" onclick="handleLogin()">
-          AUTHENTICATE & ENTER
-        </button>
-        <button class="btn btn-outline" onclick="handleGuestLogin()">
-          QUICK ACCESS
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Main Grid -->
-  <main class="dashboard-grid">
-
-    <!-- LEFT COLUMN: Accurate India Map & Border Sectors -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">
-          <span>🇮🇳</span> India Strategic Border Sectors
-        </div>
-        <span class="badge badge-green">SATELLITE LOCK</span>
-      </div>
-
-      <div class="india-map-container">
-        <svg id="india-svg-map" class="india-svg" viewBox="-5 -5 710 725" xmlns="http://www.w3.org/2000/svg">
-          <g id="india-states-group"></g>
-          
-          <!-- Border Pins Overlay -->
-          <g id="india-pins-group">
-            <!-- Sector Alpha: Jammu & Kashmir LoC -->
-            <g class="sector-pin active" id="pin-map_A" onclick="selectSector('map_A')" transform="translate(170, 52)">
-              <circle cx="0" cy="0" r="18" fill="none" stroke="#9b2c2c" stroke-width="2" opacity="0.6">
-                <animate attributeName="r" values="10;26;10" dur="2.2s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
-              </circle>
-              <circle class="pin-core" cx="0" cy="0" r="10" fill="#9b2c2c" stroke="#faf6ed" stroke-width="2.5" />
-              <text x="-150" y="6">SECTOR ALPHA (J&K)</text>
+      <div class="panel-body">
+        <div class="region-map-box">
+          <div class="region-map-label">
+            <span>SIMULATED OPERATIONAL REGION (ILLUSTRATIVE)</span>
+            <span>EPSG:4326</span>
+          </div>
+          <svg id="india-svg-map" class="india-svg" viewBox="-5 -5 710 725" xmlns="http://www.w3.org/2000/svg">
+            <g id="india-states-group"></g>
+            <g id="india-pins-group">
+              <g class="sector-pin" id="pin-map_A" onclick="selectSector('map_A')" transform="translate(170, 52)">
+                <circle class="pin-core" cx="0" cy="0" r="9" fill="#4d6b45" stroke="#e6edf3" stroke-width="2" />
+                <text x="-135" y="5">ALPHA (map_A)</text>
+              </g>
+              <g class="sector-pin" id="pin-map_B" onclick="selectSector('map_B')" transform="translate(228, 42)">
+                <circle class="pin-core" cx="0" cy="0" r="9" fill="#4b9cd3" stroke="#e6edf3" stroke-width="2" />
+                <text x="14" y="5">BRAVO (map_B)</text>
+              </g>
             </g>
-
-            <!-- Sector Bravo: Ladakh LAC -->
-            <g class="sector-pin" id="pin-map_B" onclick="selectSector('map_B')" transform="translate(228, 42)">
-              <circle cx="0" cy="0" r="18" fill="none" stroke="#1e3a5f" stroke-width="2" opacity="0.6">
-                <animate attributeName="r" values="10;26;10" dur="2.2s" repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.9;0;0.9" dur="2.2s" repeatCount="indefinite" />
-              </circle>
-              <circle class="pin-core" cx="0" cy="0" r="10" fill="#1e3a5f" stroke="#faf6ed" stroke-width="2.5" />
-              <text x="16" y="6">SECTOR BRAVO (LADAKH)</text>
-            </g>
-
-            <!-- HQ New Delhi -->
-            <g transform="translate(214, 168)">
-              <circle cx="0" cy="0" r="6" fill="#276749" stroke="#faf6ed" stroke-width="2" />
-              <text x="12" y="5" font-size="14" font-family="monospace" font-weight="700" fill="#276749" stroke="#faf6ed" stroke-width="3" paint-order="stroke">HQ NEW DELHI</text>
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <div class="sector-list" id="sector-list-container">
-        <div class="sector-item active" id="sector-item-map_A" onclick="selectSector('map_A')">
-          <div class="sector-info">
-            <h4>Sector Alpha – J&K LoC Frontier</h4>
-            <p>Target at (1, 8) • 4 Perimeter Mines</p>
-          </div>
-          <span class="badge badge-green">READY</span>
+          </svg>
         </div>
 
-        <div class="sector-item" id="sector-item-map_B" onclick="selectSector('map_B')">
-          <div class="sector-info">
-            <h4>Sector Bravo – Ladakh Valley Border</h4>
-            <p>Target at (8, 1) • 5 Mountain Mines</p>
-          </div>
-          <span class="badge badge-amber">HAZARD</span>
+        <div class="sector-list" id="sector-list">
+          <!-- Populated dynamically -->
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- MIDDLE COLUMN: 8x8 Tactical Grid & Playback -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">
-          <span>🎯</span> Tactical Sector Grid (8×8)
-        </div>
-        <span id="mission-status-pill" class="badge badge-green">MISSION READY</span>
+    <!-- CENTRE PANEL: TACTICAL 8x8 MISSION GRID -->
+    <section class="panel">
+      <div class="panel-header">
+        <span class="panel-title">
+          <i data-lucide="crosshair" style="width:14px;height:14px;"></i> TACTICAL 8&times;8 MISSION GRID
+        </span>
+        <span id="grid-sector-badge" class="badge badge-info">map_A</span>
       </div>
-
-      <div class="tactical-grid-wrapper">
-        <div id="grid-board" class="tactical-grid"></div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted); justify-content: center;">
-          <span><b style="color: #1e40af;">🚁</b> Agent</span>
-          <span><b style="color: #276749;">S</b> MP (1,1)</span>
-          <span><b style="color: #b45309;">📁</b> File</span>
-          <span><b style="color: #9b2c2c;">💣</b> Mine</span>
-          <span><b style="color: #1e3a5f;">📡</b> Listening Post</span>
-          <span><b style="color: #6e736e;">·</b> Safe Trail</span>
-        </div>
-      </div>
-
-      <!-- Playback Controls -->
-      <div class="controls-strip">
-        <div class="playback-row">
-          <div class="btn-group">
-            <button class="btn btn-outline btn-sm" onclick="seekStep(0)" title="Reset">⏮</button>
-            <button class="btn btn-outline btn-sm" onclick="prevStep()" title="Prev">◀</button>
-            <button id="play-btn" class="btn btn-action btn-sm" onclick="togglePlay()">▶ PLAY</button>
-            <button class="btn btn-outline btn-sm" onclick="nextStep()" title="Next">▶</button>
+      <div class="panel-body">
+        <div class="grid-stage">
+          <div class="grid-with-axes">
+            <div class="y-axis" id="y-axis-labels">
+              <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+            </div>
+            <div id="grid-board" class="tactical-grid"></div>
+            <div class="x-axis">
+              <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span>
+            </div>
           </div>
 
-          <div style="display: flex; align-items: center; gap: 0.45rem;">
-            <span style="font-size: 0.7rem; font-family: var(--font-mono); color: var(--text-muted);">SPEED:</span>
-            <select id="playback-speed" class="btn btn-outline btn-sm" onchange="changeSpeed()">
-              <option value="650">0.5x</option>
-              <option value="350" selected>1x</option>
-              <option value="150">2x</option>
-              <option value="60">5x</option>
-            </select>
+          <div class="grid-legend">
+            <span class="legend-item"><span class="swatch" style="background:rgba(75,156,211,0.35);border-color:#4b9cd3;"></span> Agent</span>
+            <span class="legend-item"><span class="swatch" style="background:rgba(46,160,67,0.2);border-color:#2ea043;"></span> Safe</span>
+            <span class="legend-item"><span class="swatch" style="background:#1a2634;border-color:#2f435c;"></span> Visited</span>
+            <span class="legend-item"><span class="swatch" style="background:rgba(207,71,71,0.25);border-color:#cf4747;"></span> Confirmed Mine</span>
+            <span class="legend-item"><span class="swatch" style="background:rgba(201,162,39,0.25);border-color:#c9a227;"></span> Discovered File</span>
+            <span class="legend-item"><i data-lucide="radio" style="width:11px;height:11px;color:#4b9cd3;"></i> Listening Post</span>
+            <span class="legend-item"><span style="width:6px;height:6px;border-radius:50%;border:1.5px solid #4b9cd3;display:inline-block;"></span> Planned Route</span>
           </div>
         </div>
 
-        <div class="timeline-slider-row">
-          <span id="step-counter" style="min-width: 90px; font-weight: 600;">Step 0 / 0</span>
-          <input type="range" id="step-slider" class="slider" min="0" max="0" value="0" oninput="onSliderScrub(this.value)">
+        <!-- MISSION EXECUTION CONTROLS -->
+        <div class="exec-controls">
+          <div class="exec-row">
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button id="ctrl-run-btn" class="btn btn-primary" onclick="launchAutonomousMission()">
+                <i data-lucide="play" style="width:12px;height:12px;"></i> RUN AGENT
+              </button>
+              <button id="ctrl-pause-btn" class="btn" onclick="togglePlay()" disabled>
+                <i data-lucide="pause" style="width:12px;height:12px;"></i> PAUSE
+              </button>
+              <button id="ctrl-step-btn" class="btn" onclick="stepForward()" disabled>
+                <i data-lucide="step-forward" style="width:12px;height:12px;"></i> STEP
+              </button>
+              <button id="ctrl-reset-btn" class="btn btn-danger" onclick="confirmResetMission()" disabled>
+                <i data-lucide="rotate-ccw" style="width:12px;height:12px;"></i> RESET
+              </button>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">
+              <span>SPEED</span>
+              <select id="playback-speed" class="input-field" style="width:auto;padding:3px 6px;font-size:11px;" onchange="changeSpeed()">
+                <option value="700">0.5x</option>
+                <option value="350" selected>1.0x</option>
+                <option value="160">2.0x</option>
+                <option value="60">4.0x</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="exec-row" style="font-family:var(--font-mono);font-size:11px;">
+            <span id="ctrl-action-counter" style="color:var(--text-primary);min-width:110px;">ACTION 0 / 100</span>
+            <div class="progress-bar-track">
+              <div id="ctrl-progress-fill" class="progress-bar-fill"></div>
+            </div>
+            <span id="ctrl-exec-state" class="badge badge-neutral">IDLE</span>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- RIGHT COLUMN: Telemetry, ML & Inference -->
-    <div class="card">
-      <div class="card-header">
-        <div class="card-title">
-          <span>📡</span> Field Sensors & ML Intelligence
+    <!-- RIGHT PANEL: FIELD INTELLIGENCE & SENSOR ANALYSIS -->
+    <section class="panel right-col">
+      <div class="panel-header">
+        <span class="panel-title">
+          <i data-lucide="radar" style="width:14px;height:14px;"></i> FIELD INTELLIGENCE &amp; SENSOR ANALYSIS
+        </span>
+        <span id="right-budget-badge" class="badge badge-neutral">100 REMAINING</span>
+      </div>
+      <div class="panel-body">
+
+        <!-- A. LIVE MISSION STATUS -->
+        <div class="status-tiles">
+          <div class="stat-tile">
+            <span class="stat-label">Agent Position</span>
+            <span class="stat-val" id="stat-pos">(1, 1)</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Mission Status</span>
+            <span class="stat-val" id="stat-status">IDLE</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Action / Budget</span>
+            <span class="stat-val" id="stat-actions">0 / 100</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Classified File</span>
+            <span class="stat-val" id="stat-file">UNDISCOVERED</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">Current Objective</span>
+            <span class="stat-val" id="stat-objective" style="font-size:11px;">STANDBY</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">ML Target Estimate</span>
+            <span class="stat-val" id="stat-ml-est" style="color:#e3b341;">(--, --)</span>
+          </div>
         </div>
-        <div id="budget-pill" class="badge badge-green">100 ACTIONS LEFT</div>
-      </div>
 
-      <div class="hud-grid">
-        <div class="hud-box">
-          <span class="hud-label">Agent Position</span>
-          <div class="hud-value" id="val-pos">(1, 1)</div>
+        <!-- B. SENSOR INTELLIGENCE (RAW OBSERVATIONS) -->
+        <div class="sensor-row">
+          <div class="sensor-box">
+            <span class="stat-label">Seismic Tremor (Raw)</span>
+            <div><span id="sensor-tremor" class="badge badge-neutral">NO OBSERVATION</span></div>
+          </div>
+          <div class="sensor-box">
+            <span class="stat-label">RF Signal Strength (Raw)</span>
+            <div><span id="sensor-signal" class="badge badge-neutral">NO OBSERVATION</span></div>
+          </div>
         </div>
 
-        <div class="hud-box">
-          <span class="hud-label">Classified Dossier</span>
-          <div class="hud-value" id="val-file-status" style="font-size: 0.92rem;">🔍 SEARCHING</div>
+        <!-- C. TACTICAL DECISION & REASONING -->
+        <div class="reasoning-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="stat-label">Tactical Decision &amp; Reasoning</span>
+            <span id="reason-action-badge" class="badge badge-info">STANDBY</span>
+          </div>
+          <div class="reasoning-sentence" id="reason-text">
+            System initialized at Mission Point (1, 1). Pre-mission ML target estimate computed from listening posts and SIGINT pings; awaiting execution command.
+          </div>
+          <div class="reasoning-sub" id="reason-facts">
+            Distinction: ML target estimate is probabilistic guidance; cell safety is strictly deduced from negative tremor observations.
+          </div>
         </div>
 
-        <div class="hud-box">
-          <span class="hud-label">Seismic Tremor Sensor</span>
-          <div id="val-tremor" class="tremor-indicator tremor-quiet">🟢 QUIET (NO MINES)</div>
+        <!-- D. LISTENING POSTS & INTELLIGENCE TABLE -->
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span class="stat-label">Listening Posts &amp; Pre-Mission Intelligence</span>
+            <span class="stat-label" id="lp-count-label">0 POSTS</span>
+          </div>
+          <div class="table-wrap">
+            <table class="ops-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Coords</th>
+                  <th>Foliage</th>
+                  <th>Signal (dBm)</th>
+                  <th>Est. Dist</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="lp-table-body"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="hud-box">
-          <span class="hud-label">RF Signal Proximity</span>
-          <div class="hud-value" id="val-signal" style="font-size: 0.92rem;">⚪ NONE (≥3 cells)</div>
+        <!-- E. DEDUCTIVE INFERENCE STREAM -->
+        <div style="display:flex;flex-direction:column;flex:1;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+            <span class="stat-label">Deductive Inference Stream</span>
+            <button class="btn" style="padding:2px 7px;font-size:10px;" onclick="openTraceModal()">VIEW FULL TRACE</button>
+          </div>
+          <div id="inference-terminal" class="event-terminal">
+            <div class="evt-line"><span class="evt-ts">[SYS]</span> Pure-Python forward-chaining inference engine active.</div>
+          </div>
         </div>
-      </div>
 
-      <div class="card-header" style="margin-top: 0.2rem;">
-        <div class="card-title" style="font-size: 0.76rem;">Tactical Decision & Reasoning</div>
-        <span id="action-badge" class="badge badge-green">STANDBY</span>
       </div>
-      <div id="reason-text" class="reason-banner">
-        Agent standing by at Mission Point (1, 1). Press 'RUN AUTONOMOUS AGENT' to initiate mission.
-      </div>
-
-      <div class="card-header" style="margin-top: 0.2rem;">
-        <div class="card-title" style="font-size: 0.76rem;">Listening Posts & Trilateration</div>
-        <span id="ml-target-pill" class="badge badge-green">TARGET: ?</span>
-      </div>
-      <div class="table-container">
-        <table class="gov-table">
-          <thead>
-            <tr>
-              <th>Post</th>
-              <th>Pos</th>
-              <th>Foliage</th>
-              <th>dBm</th>
-              <th>Est Dist</th>
-            </tr>
-          </thead>
-          <tbody id="lp-table-body"></tbody>
-        </table>
-      </div>
-
-      <div class="card-header" style="margin-top: 0.2rem;">
-        <div class="card-title" style="font-size: 0.76rem;">Deductive Inference Stream (Pure Python)</div>
-      </div>
-      <div id="inference-terminal" class="terminal-container">
-        <div><span class="term-line-time">[SYS]</span> Forward chaining engine ready.</div>
-      </div>
-    </div>
+    </section>
 
   </main>
 
-  <!-- New Sector Modal -->
-  <div id="new-sector-modal" class="modal-backdrop hidden">
-    <div class="modal-box">
-      <h3>Create New Border Sector Map</h3>
-      <p style="font-size: 0.8rem; color: var(--text-secondary);">
-        Generates a custom border sector with 3-5 mines, classified file, listening posts, and SIGINT pings.
+  <!-- LOGIN MODAL -->
+  <div id="login-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <i data-lucide="shield-check" style="width:18px;height:18px;color:#56d364;"></i>
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;letter-spacing:0.06em;">OPERATOR AUTHENTICATION</span>
+      </div>
+      <p style="font-size:12px;color:var(--text-secondary);">
+        Simulated Defence Operations Console. Enter operator call-sign to unlock command controls.
       </p>
-      <div class="input-row">
-        <label>Sector Codename</label>
-        <input type="text" id="custom-sector-name" value="border_sector_charlie" />
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <label class="stat-label">Operator Call-Sign</label>
+        <input id="login-callsign" class="input-field" value="COMMANDER-01" />
       </div>
-      <div class="input-row">
-        <label>Hidden Mine Count (3 to 5)</label>
-        <input type="number" id="custom-mine-count" min="3" max="5" value="4" />
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <label class="stat-label">Access Key</label>
+        <input id="login-passcode" type="password" class="input-field" value="DEADDROP2026" />
       </div>
-      <div style="display: flex; gap: 0.6rem; margin-top: 0.4rem;">
-        <button class="btn btn-action" style="flex: 1;" onclick="createCustomBorderSector()">GENERATE & DEPLOY</button>
-        <button class="btn btn-outline" onclick="closeNewSectorModal()">CANCEL</button>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="handleLogin()">AUTHENTICATE</button>
+        <button class="btn" onclick="handleGuestLogin()">GUEST OPERATOR</button>
       </div>
     </div>
   </div>
 
-  <!-- Trace Modal -->
-  <div id="trace-modal" class="modal-backdrop hidden">
-    <div class="modal-box" style="max-width: 780px; height: 80vh;">
-      <div style="display: flex; justify-content: space-between; align-items: center;">
-        <h3>Tactical Trace Log</h3>
-        <button class="btn btn-outline btn-sm" onclick="closeTraceModal()">CLOSE</button>
+  <!-- NEW SECTOR MODAL -->
+  <div id="new-sector-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog">
+      <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;">GENERATE SIMULATED BORDER SECTOR</span>
+      <p style="font-size:12px;color:var(--text-secondary);">Creates a new unseen 8&times;8 sector with randomized mines, file placement, listening posts, and SIGINT pings.</p>
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <label class="stat-label">Sector Identifier</label>
+        <input id="custom-sector-name" class="input-field" value="sector_charlie" />
       </div>
-      <div id="trace-log-content" style="flex: 1; background: #1a211d; color: #d6d0c4; font-family: var(--font-mono); font-size: 0.74rem; padding: 1rem; border-radius: 6px; overflow-y: auto; white-space: pre-wrap;">
-        Loading trace log...
+      <div style="display:flex;flex-direction:column;gap:4px;">
+        <label class="stat-label">Perimeter Threat Count (3–5 Mines)</label>
+        <input id="custom-mine-count" type="number" min="3" max="5" value="4" class="input-field" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:4px;">
+        <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="createCustomBorderSector()">CREATE SECTOR</button>
+        <button class="btn" onclick="closeNewSectorModal()">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRACE LOG MODAL -->
+  <div id="trace-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;">COMPLETE EXECUTION TRACE LOG (trace.log)</span>
+        <button class="btn" onclick="closeTraceModal()">CLOSE</button>
+      </div>
+      <pre id="trace-log-content" style="flex:1;background:var(--bg-terminal);border:1px solid var(--border-subtle);padding:12px;border-radius:4px;font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);overflow:auto;max-height:65vh;">Loading...</pre>
+    </div>
+  </div>
+
+  <!-- ML INTELLIGENCE REPORT MODAL -->
+  <div id="ml-modal" class="modal-backdrop hidden">
+    <div class="modal-dialog wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-family:var(--font-mono);font-size:12px;font-weight:700;">ML INTELLIGENCE ANALYTICS WORKSPACE</span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" onclick="downloadMLReport()">DOWNLOAD PDF</button>
+          <button class="btn" onclick="closeMLReportModal()">CLOSE</button>
+        </div>
+      </div>
+      <div id="ml-report-body" class="ml-grid">
+        <div style="color:var(--text-secondary);font-family:var(--font-mono);">Computing verified model metrics...</div>
       </div>
     </div>
   </div>
 
   <script>
+    let allMaps = [];
     let currentMap = "map_A";
-    let mapData = null;
+    let mapMetaCache = {};
+    let sectorStatuses = {};
     let missionResult = null;
-    let currentStep = 0;
+    let currentStep = -1;
     let isPlaying = false;
     let playTimer = null;
     let playSpeed = 350;
-
-    function playBeep(freq = 500, duration = 0.04) {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.03, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch (e) {}
-    }
+    let isRunningRequest = false;
 
     setInterval(() => {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata' });
-      const el = document.getElementById("live-ist-time");
-      if (el) el.textContent = `IST ${timeStr}`;
+      const str = now.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour12: false });
+      document.getElementById("hdr-clock").textContent = `IST ${str}`;
     }, 1000);
 
     window.addEventListener("DOMContentLoaded", async () => {
+      lucide.createIcons();
       buildEmptyGrid();
       await loadIndiaMapPaths();
       await checkAuth();
-      await loadSelectedMap();
+      await refreshSectors();
+      await selectSector("map_A");
     });
 
     async function loadIndiaMapPaths() {
@@ -926,20 +1120,19 @@
         const g = document.getElementById("india-states-group");
         g.innerHTML = "";
         paths.forEach(d => {
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", d);
-          path.setAttribute("class", "india-state-path");
-          g.appendChild(path);
+          const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          p.setAttribute("d", d);
+          p.setAttribute("class", "india-state-path");
+          g.appendChild(p);
         });
-      } catch (e) {
-        console.error("Failed to load India SVG map:", e);
-      }
+      } catch (e) { console.error(e); }
     }
 
     async function checkAuth() {
       try {
         const res = await fetch("/api/auth/status");
         const data = await res.json();
+        document.getElementById("hdr-operator").textContent = data.callsign || "OPERATOR";
         if (data.logged_in) {
           document.getElementById("login-modal").classList.add("hidden");
         } else {
@@ -957,17 +1150,23 @@
         body: JSON.stringify({ callsign, passcode })
       });
       const data = await res.json();
-      if (data.success) document.getElementById("login-modal").classList.add("hidden");
+      if (data.success) {
+        document.getElementById("hdr-operator").textContent = data.callsign;
+        document.getElementById("login-modal").classList.add("hidden");
+      }
     }
 
     async function handleGuestLogin() {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ callsign: "OFFICER-GUEST" })
+        body: JSON.stringify({ callsign: "GUEST-OP" })
       });
       const data = await res.json();
-      if (data.success) document.getElementById("login-modal").classList.add("hidden");
+      if (data.success) {
+        document.getElementById("hdr-operator").textContent = data.callsign;
+        document.getElementById("login-modal").classList.add("hidden");
+      }
     }
 
     async function handleLogout() {
@@ -985,71 +1184,161 @@
           cell.className = "grid-cell";
           if (r === 1 && c === 1) cell.classList.add("mp");
           cell.innerHTML = `<span class="cell-icon"></span><span class="cell-coord">${r},${c}</span>`;
-          cell.title = `Cell (${r}, ${c})`;
+          cell.title = `(${r}, ${c}) — UNKNOWN`;
           board.appendChild(cell);
         }
       }
     }
 
-    function selectSector(mapName) {
-      currentMap = mapName;
-      document.getElementById("map-select").value = mapName;
-      document.querySelectorAll(".sector-pin").forEach(p => p.classList.remove("active"));
-      const pin = document.getElementById(`pin-${mapName}`);
-      if (pin) pin.classList.add("active");
-
-      document.querySelectorAll(".sector-item").forEach(s => s.classList.remove("active"));
-      const item = document.getElementById(`sector-item-${mapName}`);
-      if (item) item.classList.add("active");
-
-      loadSelectedMap();
+    async function refreshSectors() {
+      const res = await fetch("/api/maps");
+      const data = await res.json();
+      allMaps = data.maps || ["map_A", "map_B"];
+      for (const m of allMaps) {
+        if (!mapMetaCache[m]) {
+          const r = await fetch(`/api/map/${m}`);
+          if (r.ok) mapMetaCache[m] = await r.json();
+        }
+        if (!sectorStatuses[m]) {
+          const tc = mapMetaCache[m]?.threat_count || 0;
+          sectorStatuses[m] = tc >= 5 ? "HAZARDOUS" : "READY";
+        }
+      }
+      renderSectorCards();
     }
 
-    async function loadSelectedMap() {
-      currentMap = document.getElementById("map-select").value;
-      const res = await fetch(`/api/map/${currentMap}`);
-      mapData = await res.json();
+    function renderSectorCards() {
+      const list = document.getElementById("sector-list");
+      list.innerHTML = "";
+      allMaps.forEach(m => {
+        const meta = mapMetaCache[m] || {};
+        const st = sectorStatuses[m] || "READY";
+        const badgeCls = st === "COMPLETED" ? "badge-safe" : (st === "ACTIVE" ? "badge-info" : (st === "HAZARDOUS" ? "badge-warn" : "badge-neutral"));
+        const regionName = m === "map_A" ? "J&K LoC Frontier (Sector Alpha)" : (m === "map_B" ? "Ladakh LAC Zone (Sector Bravo)" : `Custom Region (${m})`);
+        const est = meta.ml_target_estimate ? `(${meta.ml_target_estimate[0]}, ${meta.ml_target_estimate[1]})` : "(--, --)";
 
-      document.getElementById("ml-target-pill").textContent = `EST TARGET: (${mapData.ml_target_estimate[0]}, ${mapData.ml_target_estimate[1]})`;
-
-      const lpTbody = document.getElementById("lp-table-body");
-      lpTbody.innerHTML = "";
-      mapData.listening_posts.forEach(lp => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><b>${lp.post_id}</b></td>
-          <td>(${lp.row}, ${lp.col})</td>
-          <td>${lp.foliage}</td>
-          <td>${lp.strength_dbm} dBm</td>
-          <td>${(Math.hypot(lp.row - mapData.ml_target_estimate[0], lp.col - mapData.ml_target_estimate[1])).toFixed(2)}</td>
+        const card = document.createElement("div");
+        card.className = `sector-card ${m === currentMap ? "active" : ""}`;
+        card.onclick = () => selectSector(m);
+        card.innerHTML = `
+          <div class="sector-card-top">
+            <span class="sector-name">${m.toUpperCase()}</span>
+            <span class="badge ${badgeCls}">${st}</span>
+          </div>
+          <div style="font-size:11px;color:var(--text-secondary);">${regionName}</div>
+          <div class="sector-meta">
+            <span>ML EST: ${est}</span>
+            <span>THREATS: ${meta.threat_count ?? "?"} MINES</span>
+          </div>
         `;
-        lpTbody.appendChild(tr);
+        list.appendChild(card);
+      });
+    }
+
+    async function selectSector(mapName) {
+      if (isRunningRequest) return;
+      pausePlay();
+      currentMap = mapName;
+      document.getElementById("hdr-sector").textContent = `SECTOR: ${mapName}`;
+      document.getElementById("grid-sector-badge").textContent = mapName;
+
+      // Update pins
+      document.querySelectorAll(".sector-pin").forEach(p => {
+        const core = p.querySelector(".pin-core");
+        if (core) core.setAttribute("fill", p.id === `pin-${mapName}` ? "#56d364" : "#4b9cd3");
       });
 
+      if (!mapMetaCache[mapName]) {
+        const res = await fetch(`/api/map/${mapName}`);
+        if (res.ok) mapMetaCache[mapName] = await res.json();
+      }
+      renderSectorCards();
+      resetUIForSelectedMap();
+    }
+
+    function resetUIForSelectedMap() {
+      const meta = mapMetaCache[currentMap];
       missionResult = null;
-      currentStep = 0;
+      currentStep = -1;
       pausePlay();
-      document.getElementById("step-slider").max = 0;
-      document.getElementById("step-slider").value = 0;
-      document.getElementById("step-counter").textContent = "Step 0 / 0";
-      document.getElementById("mission-status-pill").textContent = "MISSION READY";
-      document.getElementById("mission-status-pill").className = "badge badge-green";
+
+      setExecState("IDLE");
+      document.getElementById("ctrl-action-counter").textContent = "ACTION 0 / 100";
+      document.getElementById("ctrl-progress-fill").style.width = "0%";
+      document.getElementById("right-budget-badge").textContent = "100 REMAINING";
+      document.getElementById("stat-pos").textContent = "(1, 1)";
+      document.getElementById("stat-status").textContent = "IDLE";
+      document.getElementById("stat-actions").textContent = "0 / 100";
+      document.getElementById("stat-file").textContent = "UNDISCOVERED";
+      document.getElementById("stat-objective").textContent = "STANDBY";
+      document.getElementById("stat-ml-est").textContent = meta?.ml_target_estimate ? `(${meta.ml_target_estimate[0]}, ${meta.ml_target_estimate[1]})` : "(--, --)";
+
+      document.getElementById("sensor-tremor").className = "badge badge-neutral";
+      document.getElementById("sensor-tremor").textContent = "NO OBSERVATION";
+      document.getElementById("sensor-signal").className = "badge badge-neutral";
+      document.getElementById("sensor-signal").textContent = "NO OBSERVATION";
+
+      document.getElementById("reason-action-badge").textContent = "STANDBY";
+      document.getElementById("reason-text").textContent = "Agent initialized at Mission Point (1, 1). Awaiting execution command.";
+
+      document.getElementById("ctrl-pause-btn").disabled = true;
+      document.getElementById("ctrl-step-btn").disabled = true;
+      document.getElementById("ctrl-reset-btn").disabled = true;
+      document.getElementById("hdr-pause-btn").disabled = true;
+      document.getElementById("hdr-stop-btn").disabled = true;
+
+      // Populate Listening Posts & Intel table
+      const tbody = document.getElementById("lp-table-body");
+      tbody.innerHTML = "";
+      const posts = meta?.listening_posts || [];
+      document.getElementById("lp-count-label").textContent = `${posts.length} POSTS`;
+      posts.forEach(lp => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="color:#79c0ff;font-weight:600;">${lp.post_id}</td>
+          <td>(${lp.row}, ${lp.col})</td>
+          <td>${lp.foliage}</td>
+          <td>${lp.strength_dbm}</td>
+          <td>${lp.pred_distance !== undefined ? lp.pred_distance : "N/A"}</td>
+          <td><span class="badge badge-info">CALIBRATED</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const term = document.getElementById("inference-terminal");
+      term.innerHTML = `<div class="evt-line"><span class="evt-ts">[SYS]</span> Loaded ${currentMap}. Hidden mines and file coordinates remain masked until discovered.</div>`;
 
       renderGridState();
     }
 
+    function setExecState(state) {
+      const clsMap = {
+        "IDLE": "badge-neutral",
+        "INITIALIZING": "badge-info",
+        "RUNNING": "badge-info",
+        "PAUSED": "badge-warn",
+        "RETURNING": "badge-gold",
+        "EXTRACTING": "badge-gold",
+        "EXTRACTED": "badge-safe",
+        "FAILED": "badge-crit"
+      };
+      const cls = clsMap[state] || "badge-neutral";
+      const h = document.getElementById("hdr-exec-badge");
+      const c = document.getElementById("ctrl-exec-state");
+      h.className = `badge ${cls}`;
+      h.textContent = state;
+      c.className = `badge ${cls}`;
+      c.textContent = state;
+    }
+
     function renderGridState() {
-      if (!mapData) return;
-
-      const minesSet = new Set(mapData.mines.map(m => `${m[0]}_${m[1]}`));
-      const filePosStr = `${mapData.file[0]}_${mapData.file[1]}`;
+      const meta = mapMetaCache[currentMap];
       const lpMap = new Map();
-      mapData.listening_posts.forEach(lp => lpMap.set(`${lp.row}_${lp.col}`, lp.post_id));
+      (meta?.listening_posts || []).forEach(lp => lpMap.set(`${lp.row}_${lp.col}`, lp.post_id));
 
-      let currentFrame = null;
-      if (missionResult && missionResult.frames && missionResult.frames.length > 0) {
-        currentFrame = missionResult.frames[currentStep];
-      }
+      const frame = (missionResult && currentStep >= 0) ? missionResult.frames[currentStep] : null;
+      const plannedSet = new Set((frame?.planned_route || []).map(p => `${p[0]}_${p[1]}`));
+      const discoveredFile = frame?.discovered_file_pos ? `${frame.discovered_file_pos[0]}_${frame.discovered_file_pos[1]}` : null;
 
       for (let r = 1; r <= 8; r++) {
         for (let c = 1; c <= 8; c++) {
@@ -1058,188 +1347,233 @@
           cell.className = "grid-cell";
           if (r === 1 && c === 1) cell.classList.add("mp");
 
-          const iconSpan = cell.querySelector(".cell-icon");
-          iconSpan.textContent = "";
+          const iconEl = cell.querySelector(".cell-icon");
+          iconEl.innerHTML = "";
+          let tooltipState = "UNKNOWN";
 
-          if (lpMap.has(key)) iconSpan.textContent = "📡";
-          if (key === filePosStr) {
-            cell.classList.add("target-file");
-            iconSpan.textContent = "📁";
-          }
-          if (minesSet.has(key)) {
-            cell.classList.add("mine");
-            iconSpan.textContent = "💣";
+          if (lpMap.has(key)) {
+            iconEl.innerHTML = `<i data-lucide="radio" style="width:14px;height:14px;color:#4b9cd3;"></i>`;
+            tooltipState = `LISTENING POST ${lpMap.get(key)}`;
           }
 
-          if (currentFrame) {
-            const b = currentFrame.belief_grid ? currentFrame.belief_grid[key] : null;
-            if (b) {
-              if (b.visited) cell.classList.add("visited");
-              if (b.is_mine) {
-                cell.classList.add("mine");
-                iconSpan.textContent = "💣";
-              }
-              if (b.status === "SAFE") cell.classList.add("safe");
+          if (frame && frame.belief_grid && frame.belief_grid[key]) {
+            const b = frame.belief_grid[key];
+            if (b.status === "SAFE") {
+              cell.classList.add("safe");
+              tooltipState = "CONFIRMED SAFE";
             }
-
-            if (currentFrame.pos[0] === r && currentFrame.pos[1] === c) {
-              cell.classList.add("agent-pos");
-              iconSpan.textContent = currentFrame.has_file ? "📦" : "🚁";
+            if (b.visited) {
+              cell.classList.add("visited");
+              tooltipState = "VISITED SAFE";
             }
+            if (b.is_suspected && !b.is_mine && b.status !== "SAFE") {
+              cell.classList.add("mine-suspected");
+              tooltipState = "ML SUSPECTED THREAT";
+            }
+            if (b.is_mine) {
+              cell.classList.add("mine-confirmed");
+              iconEl.innerHTML = `<i data-lucide="alert-triangle" style="width:16px;height:16px;color:#f08888;"></i>`;
+              tooltipState = "CONFIRMED MINE";
+            }
+          } else if (r === 1 && c === 1) {
+            cell.classList.add("safe");
+            tooltipState = "MISSION POINT (1,1) — SAFE";
+          } else if ((r === 1 && c === 2) || (r === 2 && c === 1)) {
+            cell.classList.add("safe");
+            tooltipState = "GUARANTEED CLEAR";
           }
+
+          if (plannedSet.has(key)) {
+            cell.classList.add("planned-route");
+          }
+
+          if (discoveredFile === key) {
+            cell.classList.add("file-discovered");
+            iconEl.innerHTML = `<i data-lucide="file-lock" style="width:16px;height:16px;color:#e3c159;"></i>`;
+            tooltipState = "CLASSIFIED FILE DISCOVERED";
+          }
+
+          const agentPos = frame ? frame.next_pos : [1, 1];
+          if (agentPos[0] === r && agentPos[1] === c) {
+            cell.classList.add("agent-pos");
+            iconEl.innerHTML = `<i data-lucide="navigation" style="width:17px;height:17px;color:#79c0ff;"></i>`;
+            tooltipState = `AGENT POSITION (${r}, ${c})`;
+          }
+
+          cell.title = `(${r}, ${c}) — ${tooltipState}`;
         }
       }
+      lucide.createIcons({ nodes: document.querySelectorAll("#grid-board [data-lucide]") });
 
-      if (currentFrame) {
-        document.getElementById("val-pos").textContent = `(${currentFrame.pos[0]}, ${currentFrame.pos[1]})`;
+      if (frame) {
+        const used = 100 - frame.next_actions_left;
+        document.getElementById("ctrl-action-counter").textContent = `ACTION ${used} / 100`;
+        document.getElementById("ctrl-progress-fill").style.width = `${Math.min(100, used)}%`;
+        document.getElementById("right-budget-badge").textContent = `${frame.next_actions_left} REMAINING`;
+        document.getElementById("stat-pos").textContent = `(${frame.next_pos[0]}, ${frame.next_pos[1]})`;
+        document.getElementById("stat-status").textContent = frame.exec_state;
+        document.getElementById("stat-actions").textContent = `${used} / 100`;
+        document.getElementById("stat-file").textContent = frame.last_result === "EXTRACTED" ? "EXTRACTED" : (frame.next_has_file ? "SECURED" : "UNDISCOVERED");
+        document.getElementById("stat-objective").textContent = frame.next_has_file ? "RETURN TO (1,1)" : "LOCATE & RECOVER";
 
-        const trBadge = document.getElementById("val-tremor");
-        if (currentFrame.tremor) {
-          trBadge.className = "tremor-indicator tremor-active";
-          trBadge.textContent = "🔴 SEISMIC TREMOR DETECTED!";
+        setExecState(frame.exec_state);
+
+        // Raw Sensor Observations
+        const tEl = document.getElementById("sensor-tremor");
+        if (frame.tremor) {
+          tEl.className = "badge badge-crit";
+          tEl.textContent = "TREMOR DETECTED";
         } else {
-          trBadge.className = "tremor-indicator tremor-quiet";
-          trBadge.textContent = "🟢 QUIET (NO MINES)";
+          tEl.className = "badge badge-safe";
+          tEl.textContent = "NO TREMOR";
         }
 
-        const sigEl = document.getElementById("val-signal");
-        if (currentFrame.signal === "STRONG") {
-          sigEl.innerHTML = `<span style="color: #276749; font-weight: bold;">🟢 STRONG (1 cell)</span>`;
-        } else if (currentFrame.signal === "WEAK") {
-          sigEl.innerHTML = `<span style="color: #975a16; font-weight: bold;">🟡 WEAK (2 cells)</span>`;
+        const sEl = document.getElementById("sensor-signal");
+        if (frame.signal === "STRONG") {
+          sEl.className = "badge badge-safe";
+          sEl.textContent = "STRONG SIGNAL";
+        } else if (frame.signal === "WEAK") {
+          sEl.className = "badge badge-warn";
+          sEl.textContent = "WEAK SIGNAL";
         } else {
-          sigEl.innerHTML = `<span style="color: #6e736e;">⚪ NONE (≥3 cells)</span>`;
+          sEl.className = "badge badge-neutral";
+          sEl.textContent = "NO SIGNAL";
         }
 
-        const fileEl = document.getElementById("val-file-status");
-        if (currentFrame.action && currentFrame.action[0] === "EXTRACT") {
-          fileEl.innerHTML = `<span style="color: #276749; font-weight: bold;">🏆 EXTRACTED</span>`;
-        } else if (currentFrame.has_file) {
-          fileEl.innerHTML = `<span style="color: #744210; font-weight: bold;">📦 SECURED</span>`;
-        } else {
-          fileEl.innerHTML = `<span style="color: #6e736e;">🔍 SEARCHING</span>`;
-        }
+        document.getElementById("reason-action-badge").textContent = frame.action.join(" ");
+        document.getElementById("reason-text").textContent = frame.reason;
 
-        document.getElementById("budget-pill").textContent = `${currentFrame.actions_left} ACTIONS LEFT`;
-        document.getElementById("action-badge").textContent = `${currentFrame.action[0]} ${currentFrame.action[1] || ""}`;
-        document.getElementById("reason-text").textContent = currentFrame.reason || "Navigating autonomously.";
-
+        // Append events up to currentStep
         const term = document.getElementById("inference-terminal");
         term.innerHTML = "";
-        if (currentFrame.deductions) {
-          currentFrame.deductions.forEach(d => {
-            const line = document.createElement("div");
-            line.innerHTML = `<span class="term-line-infer">[INFER]</span> ${d}`;
-            term.appendChild(line);
+        for (let i = 0; i <= currentStep; i++) {
+          const fr = missionResult.frames[i];
+          (fr.events || []).forEach(ev => {
+            const div = document.createElement("div");
+            div.className = "evt-line";
+            div.innerHTML = `<span class="evt-ts">[A${String(fr.step).padStart(2, "0")}]</span> <span class="evt-cat-${ev.type}">[${ev.type}]</span> ${ev.text}`;
+            term.appendChild(div);
           });
         }
-        const actLine = document.createElement("div");
-        actLine.innerHTML = `<span class="term-line-safe">[STEP ${currentFrame.step}]</span> ${currentFrame.action.join(" ")} -> ${currentFrame.last_result}`;
-        term.appendChild(actLine);
         term.scrollTop = term.scrollHeight;
       }
     }
 
     async function launchAutonomousMission() {
-      const btn = document.getElementById("run-mission-btn");
-      const oldHtml = btn.innerHTML;
-      btn.innerHTML = "⏳ EXECUTING...";
-      btn.disabled = true;
+      if (isRunningRequest) return;
+      isRunningRequest = true;
+      pausePlay();
+
+      setExecState("INITIALIZING");
+      document.getElementById("hdr-run-btn").disabled = true;
+      document.getElementById("ctrl-run-btn").disabled = true;
+      sectorStatuses[currentMap] = "ACTIVE";
+      renderSectorCards();
 
       try {
         const res = await fetch(`/api/run/${currentMap}`, { method: "POST" });
-        missionResult = await res.json();
-
-        if (missionResult.error) {
-          alert(`Error: ${missionResult.error}`);
+        const data = await res.json();
+        if (data.error) {
+          alert(`Simulation Error: ${data.error}`);
+          setExecState("FAILED");
           return;
         }
-
-        const pill = document.getElementById("mission-status-pill");
-        if (missionResult.success) {
-          pill.textContent = `EXTRACTED (${missionResult.actions_used} ACTIONS)`;
-          pill.className = "badge badge-green";
-        } else {
-          pill.textContent = `FAILED (Alive: ${missionResult.alive})`;
-          pill.className = "badge badge-red";
-        }
-
-        const totalSteps = missionResult.frames.length;
-        document.getElementById("step-slider").max = Math.max(0, totalSteps - 1);
+        missionResult = data;
         currentStep = 0;
-        updateStepUI();
+
+        document.getElementById("ctrl-pause-btn").disabled = false;
+        document.getElementById("ctrl-step-btn").disabled = false;
+        document.getElementById("ctrl-reset-btn").disabled = false;
+        document.getElementById("hdr-pause-btn").disabled = false;
+        document.getElementById("hdr-stop-btn").disabled = false;
+
+        renderGridState();
         startPlay();
-      } catch (err) {
-        alert(`Failed to execute mission: ${err}`);
+      } catch (e) {
+        alert(`Request failed: ${e}`);
+        setExecState("FAILED");
       } finally {
-        btn.innerHTML = oldHtml;
-        btn.disabled = false;
+        isRunningRequest = false;
       }
     }
 
     function startPlay() {
       if (!missionResult || !missionResult.frames.length) return;
       isPlaying = true;
-      document.getElementById("play-btn").textContent = "⏸ PAUSE";
-      if (playTimer) clearInterval(playTimer);
+      document.getElementById("ctrl-pause-btn").innerHTML = `<i data-lucide="pause" style="width:12px;height:12px;"></i> PAUSE`;
+      lucide.createIcons({ nodes: [document.getElementById("ctrl-pause-btn")] });
 
+      if (playTimer) clearInterval(playTimer);
       playTimer = setInterval(() => {
         if (currentStep < missionResult.frames.length - 1) {
           currentStep++;
-          playBeep(480, 0.04);
-          updateStepUI();
+          renderGridState();
         } else {
           pausePlay();
-          playBeep(720, 0.14);
+          onMissionComplete();
         }
       }, playSpeed);
     }
 
     function pausePlay() {
       isPlaying = false;
-      document.getElementById("play-btn").textContent = "▶ PLAY";
-      if (playTimer) {
-        clearInterval(playTimer);
-        playTimer = null;
+      if (playTimer) { clearInterval(playTimer); playTimer = null; }
+      const btn = document.getElementById("ctrl-pause-btn");
+      if (missionResult && currentStep < missionResult.frames.length - 1 && currentStep >= 0) {
+        setExecState("PAUSED");
+        btn.innerHTML = `<i data-lucide="play" style="width:12px;height:12px;"></i> RESUME`;
+      } else {
+        btn.innerHTML = `<i data-lucide="pause" style="width:12px;height:12px;"></i> PAUSE`;
       }
+      lucide.createIcons({ nodes: [btn] });
     }
 
     function togglePlay() {
+      if (!missionResult) return;
       if (isPlaying) {
         pausePlay();
       } else {
-        if (missionResult && currentStep >= missionResult.frames.length - 1) {
-          currentStep = 0;
-        }
+        if (currentStep >= missionResult.frames.length - 1) currentStep = 0;
         startPlay();
       }
     }
 
-    function nextStep() {
+    function stepForward() {
+      if (!missionResult) return;
       pausePlay();
-      if (missionResult && currentStep < missionResult.frames.length - 1) {
+      if (currentStep < missionResult.frames.length - 1) {
         currentStep++;
-        playBeep(500, 0.04);
-        updateStepUI();
+        renderGridState();
+        if (currentStep === missionResult.frames.length - 1) onMissionComplete();
       }
     }
 
-    function prevStep() {
-      pausePlay();
-      if (missionResult && currentStep > 0) {
-        currentStep--;
-        updateStepUI();
+    function onMissionComplete() {
+      if (!missionResult) return;
+      if (missionResult.success) {
+        sectorStatuses[currentMap] = "COMPLETED";
+        setExecState("EXTRACTED");
+      } else {
+        sectorStatuses[currentMap] = "HAZARDOUS";
+        setExecState("FAILED");
       }
+      renderSectorCards();
+      document.getElementById("ctrl-pause-btn").disabled = true;
+      document.getElementById("ctrl-step-btn").disabled = true;
+      document.getElementById("hdr-pause-btn").disabled = true;
+      document.getElementById("hdr-run-btn").disabled = false;
+      document.getElementById("ctrl-run-btn").disabled = false;
     }
 
-    function seekStep(val) {
-      pausePlay();
-      currentStep = parseInt(val);
-      updateStepUI();
-    }
-
-    function onSliderScrub(val) {
-      seekStep(val);
+    function confirmResetMission() {
+      if (missionResult && !confirm("Reset current mission simulation and clear tactical playback?")) {
+        return;
+      }
+      document.getElementById("hdr-run-btn").disabled = false;
+      document.getElementById("ctrl-run-btn").disabled = false;
+      sectorStatuses[currentMap] = (mapMetaCache[currentMap]?.threat_count || 0) >= 5 ? "HAZARDOUS" : "READY";
+      renderSectorCards();
+      resetUIForSelectedMap();
     }
 
     function changeSpeed() {
@@ -1247,23 +1581,13 @@
       if (isPlaying) startPlay();
     }
 
-    function updateStepUI() {
-      if (!missionResult) return;
-      document.getElementById("step-slider").value = currentStep;
-      document.getElementById("step-counter").textContent = `Step ${currentStep + 1} / ${missionResult.frames.length}`;
-      renderGridState();
-    }
-
-    function openNewSectorModal() {
-      document.getElementById("new-sector-modal").classList.remove("hidden");
-    }
-    function closeNewSectorModal() {
-      document.getElementById("new-sector-modal").classList.add("hidden");
-    }
+    function openNewSectorModal() { document.getElementById("new-sector-modal").classList.remove("hidden"); }
+    function closeNewSectorModal() { document.getElementById("new-sector-modal").classList.add("hidden"); }
 
     async function createCustomBorderSector() {
       const name = document.getElementById("custom-sector-name").value.trim();
       const mines = parseInt(document.getElementById("custom-mine-count").value);
+      if (!name) return;
       const res = await fetch("/api/generate-border-map", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1272,13 +1596,8 @@
       const data = await res.json();
       if (data.success) {
         closeNewSectorModal();
-        const select = document.getElementById("map-select");
-        const opt = document.createElement("option");
-        opt.value = data.name;
-        opt.textContent = `Custom Sector (${data.name})`;
-        select.appendChild(opt);
-        select.value = data.name;
-        await loadSelectedMap();
+        await refreshSectors();
+        await selectSector(data.name);
       }
     }
 
@@ -1286,15 +1605,67 @@
       document.getElementById("trace-modal").classList.remove("hidden");
       const res = await fetch("/api/trace");
       const data = await res.json();
-      document.getElementById("trace-log-content").textContent = data.trace || "No trace available.";
+      document.getElementById("trace-log-content").textContent = data.trace || "No trace log available.";
     }
-    function closeTraceModal() {
-      document.getElementById("trace-modal").classList.add("hidden");
-    }
+    function closeTraceModal() { document.getElementById("trace-modal").classList.add("hidden"); }
 
-    function downloadMLReport() {
-      window.location.href = "/api/download/report";
+    async function openMLReportModal() {
+      document.getElementById("ml-modal").classList.remove("hidden");
+      const body = document.getElementById("ml-report-body");
+      body.innerHTML = `<div style="color:var(--text-secondary);font-family:var(--font-mono);">Loading verified metrics...</div>`;
+      try {
+        const res = await fetch("/api/ml-report");
+        const data = await res.json();
+        const im = data.intel_model;
+        const sm = data.signal_model;
+
+        const featRows = im.feature_importance.slice(0, 6).map(f => `
+          <tr>
+            <td>${f.feature}</td>
+            <td>${f.raw}</td>
+            <td><div style="width:${Math.min(100, f.weight * 40)}px;height:6px;background:var(--accent-olive);"></div></td>
+          </tr>
+        `).join("");
+
+        body.innerHTML = `
+          <div class="panel" style="padding:12px;gap:8px;">
+            <span class="panel-title">Intelligence Reliability Classifier</span>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">Model: ${im.name}</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">Dataset: ${im.dataset_size} rows | Split: ${im.split}</div>
+            <div class="status-tiles" style="grid-template-columns:repeat(3,1fr);">
+              <div class="stat-tile"><span class="stat-label">Accuracy</span><span class="stat-val">${(im.accuracy*100).toFixed(1)}%</span></div>
+              <div class="stat-tile"><span class="stat-label">Precision</span><span class="stat-val">${(im.precision*100).toFixed(1)}%</span></div>
+              <div class="stat-tile"><span class="stat-label">Recall</span><span class="stat-val">${(im.recall*100).toFixed(1)}%</span></div>
+              <div class="stat-tile"><span class="stat-label">F1-Score</span><span class="stat-val">${im.f1}</span></div>
+              <div class="stat-tile"><span class="stat-label">ROC-AUC</span><span class="stat-val">${im.roc_auc}</span></div>
+              <div class="stat-tile"><span class="stat-label">CM [TN,FP/FN,TP]</span><span class="stat-val">${im.confusion_matrix[0]} / ${im.confusion_matrix[1]}</span></div>
+            </div>
+            <span class="stat-label" style="margin-top:4px;">Top Feature Weights (Logit Coef)</span>
+            <table class="ops-table"><thead><tr><th>Feature</th><th>Coef</th><th>Magnitude</th></tr></thead><tbody>${featRows}</tbody></table>
+          </div>
+
+          <div class="panel" style="padding:12px;gap:8px;">
+            <span class="panel-title">RF Signal Calibration &amp; Distance Inversion</span>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">Model: ${sm.name}</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--text-secondary);">Dataset: ${sm.dataset_size} calibration samples</div>
+            <div class="status-tiles" style="grid-template-columns:repeat(2,1fr);">
+              <div class="stat-tile"><span class="stat-label">Forward R2</span><span class="stat-val">${sm.forward_r2}</span></div>
+              <div class="stat-tile"><span class="stat-label">Forward RMSE</span><span class="stat-val">${sm.forward_rmse} dBm</span></div>
+              <div class="stat-tile"><span class="stat-label">Inverse R2</span><span class="stat-val">${sm.inverse_r2}</span></div>
+              <div class="stat-tile"><span class="stat-label">Inverse RMSE</span><span class="stat-val">${sm.inverse_rmse} units</span></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+              ${data.charts.roc_curve ? `<img class="chart-img" src="${data.charts.roc_curve}" alt="ROC Curve" />` : `<div class="stat-tile">ROC Chart Unavailable</div>`}
+              ${data.charts.confusion_matrix ? `<img class="chart-img" src="${data.charts.confusion_matrix}" alt="Confusion Matrix" />` : `<div class="stat-tile">CM Chart Unavailable</div>`}
+            </div>
+          </div>
+        `;
+      } catch (e) {
+        body.innerHTML = `<div class="badge badge-crit">Failed to load ML metrics: ${e}</div>`;
+      }
     }
+    function closeMLReportModal() { document.getElementById("ml-modal").classList.add("hidden"); }
+    function downloadMLReport() { window.location.href = "/api/download/report"; }
   </script>
 </body>
 </html>
